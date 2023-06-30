@@ -15,9 +15,11 @@ import {COLORS, STYLES} from './src/Styles';
 import {Header} from './src/components/Header';
 
 import RootStack from './src/navigation/RootStack';
+import {useAutoLogin} from './src/hooks';
 
 const App = () => {
   const {safeAreaBottomColor, safeAreaTopColor, barColor} = useAppProvider();
+
   return (
     <AppProvider>
       <SocketProvider>

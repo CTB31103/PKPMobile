@@ -1,23 +1,24 @@
 import {View, Text} from 'react-native';
-import React from 'react';
+import React, {useEffect} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import {RootStackList} from './types';
 import {LoginPage, SignUpPage, HomePage, StripeSignUpPage} from '../pages';
 import {DrawerNav} from './DrawerNav';
 import Toast from 'react-native-toast-message';
-import {useToast} from '../hooks';
+import {useAutoLogin, useToast} from '../hooks';
+import {useUser} from '../providers';
 
 const {Navigator, Screen} = createStackNavigator<RootStackList>();
 
 const RootStack = () => {
   const {config} = useToast();
+  useAutoLogin();
 
   return (
     <>
       <Navigator
         id="RootStack"
-        // initialRouteName="SignUp"
-        initialRouteName="SignUp"
+        initialRouteName={'Drawer'}
         screenOptions={{
           headerShown: false,
           presentation: 'card',

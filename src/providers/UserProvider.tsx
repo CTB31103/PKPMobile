@@ -1,5 +1,12 @@
-import React, {createContext, ReactNode, useContext, useState} from 'react';
+import React, {
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import {IUser} from '../interfaces';
+import {useAutoLogin, useUserStorage} from '../hooks';
 
 type UserContextType = {
   user: IUser | null;
@@ -23,7 +30,20 @@ export const useUser = () => {
 export const UserProvider: React.FunctionComponent<UserProviderProps> = ({
   children,
 }) => {
+  const {getUserId, setUserId} = useUserStorage();
   const [userContext, setUserContext] = useState<IUser | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      if (userContext === null) return;
+      let storedId = await getUserId();
+      if (storedId === userContext.userId) return;
+      await setUserId(userContext.userId);
+      console.log('Setting Local Id');
+    })();
+    return () => {};
+  }, [userContext]);
+
   const setUser = (user: IUser | null) => setUserContext(user);
   const value = {
     user: userContext,
