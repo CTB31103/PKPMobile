@@ -1,10 +1,16 @@
 import {ScrollView, StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
+import React, {useCallback, useEffect} from 'react';
 
-import {useSignUp} from '../hooks';
+import {
+  SignUpErrorType,
+  useErrorMessage,
+  useSignUp,
+  useSuccess,
+  useToast,
+  useRunAfter,
+} from '../hooks';
 import {BorderButton} from './buttons';
 import {useUser} from '../providers';
-import {SignUpError} from './errors';
 import {CheckBox, TextInp} from './inputs';
 import {Collapsable} from './Collapsable';
 import {STYLES, ScreenHeight} from '../Styles';
@@ -51,18 +57,75 @@ export function SignUpForm({toLogin, toStripeSignUp, toHome}: SignUpFormProps) {
     error,
   } = useSignUp();
   const {user} = useUser();
+  const {successMessage, hide} = useToast();
 
-  useEffect(() => {
-    successNavigation();
-  }, [success]);
+  useErrorMessage<SignUpErrorType>({
+    error,
+    generateMessage: key => {
+      if (key === 'email') return 'Missing Email';
+      if (key === 'userName') return 'Missing Username';
+      if (key === 'firstName') return 'Missing First Name';
+      if (key === 'lastName') return 'Missing Last Name';
+      if (key === 'password') return 'Missing Password';
+      if (key === 'rePassword') return 'Missing Repeat Password';
 
-  const successNavigation = () => {
+      if (key === 'country') return 'Missing Country';
+      if (key === 'state') return 'Missing State';
+      if (key === 'city') return 'Missing City';
+      if (key === 'street') return 'Missing Street';
+      if (key === 'zip') return 'Missing Zip';
+
+      if (key === 'dob') return 'Missing D.O.B';
+      if (key === 'phone') return 'Missing Phone Number';
+      if (key === 'pwdMatch') return 'Passwords must Match';
+
+      if (key === 'socket') return 'Connection Error';
+
+      return '';
+    },
+  });
+
+  const stripeToast = () => {
+    successMessage({
+      title: 'Awesome',
+      subTitle: 'A few more things before we continue',
+      props: {
+        icon: {
+          name: 'user',
+          hidden: false,
+        },
+      },
+      duration: 1500,
+    });
+  };
+
+  const welcomeToast = () => {
+    successMessage({
+      title: `Success`,
+      subTitle: `Welcome ${user?.firstName} ${user?.lastName}`,
+      props: {
+        icon: {
+          name: 'user',
+          hidden: false,
+        },
+      },
+    });
+  };
+
+  const stripeRunAfter = useRunAfter(() => toStripeSignUp(), stripeToast);
+  const homeRunAfter = useRunAfter(() => toHome(), welcomeToast);
+
+  const onSuccess = useCallback(() => {
     if (!success) return;
 
-    if (member) return toStripeSignUp();
+    hide();
 
-    return toHome();
-  };
+    if (member) return stripeRunAfter();
+
+    homeRunAfter();
+  }, [member, success]);
+
+  useSuccess(success, onSuccess, [member]);
 
   return (
     <View style={[STYLES.flexCol]}>
@@ -73,7 +136,6 @@ export function SignUpForm({toLogin, toStripeSignUp, toHome}: SignUpFormProps) {
           },
         ]}
       />
-      <SignUpError error={error} />
       <CheckBox
         value={member}
         onPress={toggleMember}

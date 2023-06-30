@@ -6,17 +6,20 @@ import {useUser} from '../../providers/UserProvider';
 
 const initialError = {
   buisnessType: false,
+  ssn: false,
+
+  ein: false,
   name: false,
   email: false,
   phone: false,
-  ssn: false,
-  ein: false,
+  url: false,
+
   country: false,
   state: false,
   city: false,
   zip: false,
   street: false,
-  url: false,
+
   socket: false,
   user: false,
   server: '',
@@ -92,15 +95,17 @@ export const useStripeSignUp = () => {
     if (buisnessType.length == 0)
       setError(prev => ({...prev, buisnessType: true}));
     if (ssn.length !== 4) setError(prev => ({...prev, ssn: true}));
+
     if (!socket) setError(prev => ({...prev, socket: true}));
     if (!user) setError(prev => ({...prev, user: true}));
 
     if (buisnessType !== 'individual') {
+      if (ein.length == 0) setError(prev => ({...prev, ein: true}));
       if (name.length == 0) setError(prev => ({...prev, name: true}));
       if (email.length == 0) setError(prev => ({...prev, email: true}));
       if (phone.length == 0) setError(prev => ({...prev, phone: true}));
-      if (ein.length == 0) setError(prev => ({...prev, ein: true}));
       if (url.length == 0) setError(prev => ({...prev, url: true}));
+
       if (addressProps.country.length == 0)
         setError(prev => ({...prev, country: true}));
       if (addressProps.state.length == 0)

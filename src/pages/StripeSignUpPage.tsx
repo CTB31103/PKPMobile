@@ -19,7 +19,16 @@ export const StripeSignUpPage = ({navigation}: StripeSignUpProps) => {
   };
 
   const toProfile = () => {
-    navigation.navigate('Home');
+    navigation.reset({
+      routes: [
+        {
+          name: 'Drawer',
+          params: {
+            screen: 'Home',
+          },
+        },
+      ],
+    });
   };
 
   return (

@@ -3,9 +3,11 @@ import React, {useEffect} from 'react';
 
 import {TextInp} from './inputs';
 import {BorderButton} from './buttons';
-import {useLogin} from '../hooks';
+import {LoginErrorType, useErrorMessage, useLogin, useSuccess} from '../hooks';
 import {LoginError} from './errors';
 import {STYLES, ScreenHeight} from '../Styles';
+import {useToast} from '../hooks';
+import {useUser} from '../providers';
 
 type LoginFormProps = {
   toSignUp: () => void;
@@ -13,12 +15,38 @@ type LoginFormProps = {
 };
 
 export const LoginForm = ({toSignUp, toProfile}: LoginFormProps) => {
+  const {user} = useUser();
   const {email, password, setEmail, setPassword, submit, success, error} =
     useLogin();
+  const {successMessage} = useToast();
 
-  useEffect(() => {
-    if (success) toProfile();
-  }, [success]);
+  useErrorMessage<LoginErrorType>({
+    error,
+    generateMessage: key => {
+      if (key === 'email') return 'Missing Email/Username';
+      if (key === 'password') return 'Missing Password';
+
+      if (key === 'socket') return 'Connection Error';
+
+      return '';
+    },
+  });
+
+  useSuccess(success, () => {
+    if (!success) return;
+    successMessage({
+      title: 'Success',
+      subTitle: `Welcome ${user?.firstName} ${user?.lastName}`,
+      props: {
+        icon: {
+          name: 'user',
+          hidden: false,
+        },
+      },
+    });
+    toProfile();
+  });
+
   return (
     <View style={[STYLES.flexCol]}>
       <View
@@ -28,7 +56,7 @@ export const LoginForm = ({toSignUp, toProfile}: LoginFormProps) => {
           },
         ]}
       />
-      <LoginError error={error} />
+
       <TextInp
         disableCapLock
         text={email}

@@ -8,3 +8,6 @@ export * from './StripeSignUpForm';
 export * from './buttons';
 export * from './errors';
 export * from './inputs';
+export * from './SideDrawer';
+export * from './UserPhoto';
+export * from './AccountInfoForm';

@@ -4,16 +4,16 @@ import {useFocusEffect} from '@react-navigation/native';
 
 import {SetHeaderProps, useHeader} from '../providers';
 
-export const useSetHeader = (options: SetHeaderProps, screenName?: string) => {
+export const useSetHeader = (options: SetHeaderProps, dependencies?: any[]) => {
   const {setHeader} = useHeader();
 
   const headerSetup = useCallback(() => {
-    // console.log(`${screenName ?? options.title} focus`);
+    // console.log('Screen Focused');
     setHeader(options);
     return () => {
-      // console.log(`${screenName ?? options.title} unfocus`);
+      // console.log('Screen Unfocus');
     };
-  }, []);
+  }, dependencies ?? []);
 
   useFocusEffect(headerSetup);
 

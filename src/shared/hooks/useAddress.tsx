@@ -4,11 +4,11 @@ import {IAddress} from '../interfaces';
 export const useAddress = (initialAddress?: IAddress) => {
   const [address, setAddress] = useState<IAddress>(
     initialAddress ?? {
-      zip: '',
+      zip: '14228',
       country: 'US',
-      city: '',
-      state: '',
-      street: '',
+      city: 'Buffalo',
+      state: 'New York',
+      street: '65 Marine Dr',
     },
   );
 
@@ -19,6 +19,15 @@ export const useAddress = (initialAddress?: IAddress) => {
   const setState = (state: string) => setAddress(prev => ({...prev, state}));
   const setStreet = (street: string) => setAddress(prev => ({...prev, street}));
 
+  const isValid = () => {
+    if (address.country.length == 0) return false;
+    if (address.state.length == 0) return false;
+    if (address.city.length == 0) return false;
+    if (address.street.length == 0) return false;
+    if (address.zip.length == 0) return false;
+    return true;
+  };
+
   return {
     address,
     ...address,
@@ -27,5 +36,7 @@ export const useAddress = (initialAddress?: IAddress) => {
     setCity,
     setState,
     setStreet,
+    isValid,
+    setAddress,
   };
 };

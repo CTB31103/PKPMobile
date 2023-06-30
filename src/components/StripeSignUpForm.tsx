@@ -1,14 +1,22 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
+import React, {useCallback, useEffect} from 'react';
 
 import {OptionInput, TextInp} from './inputs';
-import {useStripeSignUp} from '../hooks';
+import {
+  StripeSignUpErrorType,
+  useErrorMessage,
+  useStripeSignUp,
+  useSuccess,
+  useToast,
+} from '../hooks';
 import {BuisnessType} from '../interfaces';
 import {capitalizeWords} from '../utils';
 import {Collapsable} from './Collapsable';
 import {ScreenHeight} from '../Styles';
 import {StripeSignUpError} from './errors';
 import {BorderButton} from './buttons';
+import {useUser} from '../providers';
+import {useFocusEffect} from '@react-navigation/core';
 
 type StripeSignUpFormProps = {
   toProfile: () => void;
@@ -45,10 +53,66 @@ export const StripeSignUpForm = ({toProfile}: StripeSignUpFormProps) => {
     setSsn,
     submit,
   } = useStripeSignUp();
+  const {user} = useUser();
+  const {successMessage} = useToast();
 
-  useEffect(() => {
-    if (success) toProfile();
-  }, [success]);
+  // useEffect(() => {
+  //   initialToast();
+  // }, []);
+
+  // useRunOnce(() => {
+  //   console.log('Success Message');
+
+  // });
+
+  // useEffect(
+  //   // useCallback(
+  // ,
+  //   [],
+  //   // , []),
+  // );
+  useErrorMessage<StripeSignUpErrorType>({
+    error,
+    generateMessage: key => {
+      if (key === 'buisnessType') return 'Missing Valid Buisness Type';
+      if (key === 'ssn') return 'Missing SSN';
+
+      if (key === 'ein') return 'Missing Buisness Tax Id';
+      if (key === 'name') return 'Missing Buisness Name';
+      if (key === 'email') return 'Missing Buisness Email';
+      if (key === 'phone') return 'Missing Buisness Phone Number';
+      if (key === 'url') return 'Missing Buisness Website Link';
+
+      if (key === 'country') return 'Missing Buisness Country';
+      if (key === 'state') return 'Missing Buisness State';
+      if (key === 'city') return 'Missing Buisness City';
+      if (key === 'street') return 'Missing Buisness Street';
+      if (key === 'zip') return 'Missing Buisness Zip';
+
+      if (key === 'user') return 'Initial Signup Info Missing';
+
+      if (key === 'socket') return 'Connection Error';
+
+      return '';
+    },
+  });
+
+  useSuccess(success, () => {
+    if (!success) return;
+
+    successMessage({
+      title: `Success`,
+      subTitle: `Welcome ${user?.firstName} ${user?.lastName}`,
+      props: {
+        icon: {
+          name: 'user',
+          hidden: false,
+        },
+      },
+    });
+
+    return toProfile();
+  });
 
   const extendedForm = buisnessType !== 'individual';
 
@@ -67,7 +131,6 @@ export const StripeSignUpForm = ({toProfile}: StripeSignUpFormProps) => {
           },
         ]}
       />
-      <StripeSignUpError error={error} />
       <OptionInput
         placeHolder="Buisness Type"
         value={buisnessType}

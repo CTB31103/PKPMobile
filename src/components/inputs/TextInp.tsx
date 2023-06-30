@@ -71,7 +71,7 @@ export function TextInp({
             styles?.input,
           ]}
           value={text}
-          onChangeText={setText}
+          onChangeText={newText => setText(newText)}
         />
       </View>
     </View>
