@@ -9,18 +9,27 @@ import {useSetHeader} from '../hooks';
 export function LoginPage({navigation, route}: LoginProps) {
   useSetHeader({
     title: 'Login',
+    icon1: {
+      hidden: false,
+      name: 'left',
+      onPress: () => {
+        navigation.goBack();
+      },
+    },
+    icon2: {
+      hidden: true,
+    },
+    icon3: {
+      hidden: true,
+    },
+    icon4: {
+      hidden: true,
+    },
   });
 
   const toProfile = () => {
-    navigation.reset({
-      routes: [
-        {
-          name: 'Drawer',
-          params: {
-            screen: 'Home',
-          },
-        },
-      ],
+    navigation.navigate('Drawer', {
+      screen: 'Home',
     });
   };
 

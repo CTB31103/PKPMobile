@@ -5,24 +5,96 @@ import {stringify} from '../utils';
 import {UserPhoto} from './UserPhoto';
 import {COLORS, STYLES} from '../Styles';
 import {MyIcon} from './Icons';
+import {BorderButton} from './buttons';
+import {useUserStorage} from '../hooks';
+import {useUser} from '../providers';
 
 export const SideDrawer = ({
   descriptors,
   navigation,
 }: DrawerContentComponentProps) => {
-  // useEffect(() => {
-  //   console.log('Drawer Mount');
-  //   console.log(stringify(descriptors));
-  // }, []);
+  const {removeUserId} = useUserStorage();
+  const {user, setUser} = useUser();
 
   const toAccountInfo = () => {
     navigation.jumpTo('AccountInfo');
   };
 
+  const logout = () => {
+    (async () => {
+      await removeUserId();
+      setUser(null);
+    })();
+  };
+
+  const toLogin = () => {
+    navigation.navigate('Login');
+  };
+
+  const toSignUp = () => {
+    navigation.navigate('SignUp');
+  };
+
   return (
-    <View style={[STYLES.flexCol, STYLES.center, STYLES.pv10, STYLES.ph15]}>
-      <UserPhoto size={2} />
-      <SideDrawerOption text="Account Info" onPress={toAccountInfo} />
+    <View
+      style={[
+        STYLES.height100,
+        STYLES.flexCol,
+        STYLES.center,
+        STYLES.pv10,
+        STYLES.ph15,
+        {justifyContent: 'space-between'},
+      ]}>
+      <View style={[STYLES.width100, STYLES.flexCol, STYLES.center]}>
+        {user ? (
+          <>
+            <UserPhoto size={2} />
+            <SideDrawerOption text="Account Info" onPress={toAccountInfo} />
+          </>
+        ) : null}
+      </View>
+      <View style={[STYLES.width100, STYLES.flexCol, STYLES.center]}>
+        {user ? (
+          <>
+            <BorderButton
+              text="Logout"
+              onPress={logout}
+              colors={{
+                active: {
+                  border: 'teritiary',
+                  background: 'white',
+                  text: 'teritiary',
+                },
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <BorderButton
+              text="Login"
+              onPress={toLogin}
+              colors={{
+                active: {
+                  border: 'primary',
+                  background: 'white',
+                  text: 'primary',
+                },
+              }}
+            />
+            <BorderButton
+              text="Sign Up"
+              onPress={toSignUp}
+              colors={{
+                active: {
+                  border: 'primary',
+                  background: 'white',
+                  text: 'primary',
+                },
+              }}
+            />
+          </>
+        )}
+      </View>
     </View>
   );
 };

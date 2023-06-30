@@ -15,19 +15,24 @@ export const StripeSignUpPage = ({navigation}: StripeSignUpProps) => {
   const setUpHeader = () => {
     setHeader({
       title: 'Sign Up',
+      icon1: {
+        hidden: true,
+      },
+      icon2: {
+        hidden: true,
+      },
+      icon3: {
+        hidden: true,
+      },
+      icon4: {
+        hidden: true,
+      },
     });
   };
 
   const toProfile = () => {
-    navigation.reset({
-      routes: [
-        {
-          name: 'Drawer',
-          params: {
-            screen: 'Home',
-          },
-        },
-      ],
+    navigation.navigate('Drawer', {
+      screen: 'Home',
     });
   };
 

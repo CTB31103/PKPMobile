@@ -1,14 +1,18 @@
 import {StyleSheet, Text, View} from 'react-native';
 import React, {useEffect} from 'react';
+import {useDrawerStatus} from '@react-navigation/drawer';
 
 import {STYLES} from '../Styles';
-import {useOpen, useSetHeader} from '../hooks';
+import {useSetHeader} from '../hooks';
 import {stringify} from '../utils';
 import {useUser} from '../providers';
 import {HomeProps} from '../navigation';
 
 export const HomePage = ({navigation, route}: HomeProps) => {
-  const {isOpen, toggle} = useOpen();
+  const drawerStatus = useDrawerStatus();
+  const isOpen = drawerStatus === 'open';
+  const {user} = useUser();
+
   useSetHeader(
     {
       title: 'Pakapala',
@@ -17,7 +21,6 @@ export const HomePage = ({navigation, route}: HomeProps) => {
         hidden: false,
         onPress: () => {
           navigation.toggleDrawer();
-          toggle();
         },
       },
 
@@ -31,7 +34,6 @@ export const HomePage = ({navigation, route}: HomeProps) => {
     },
     [isOpen],
   );
-  const {user} = useUser();
 
   return (
     <View style={[STYLES.page, STYLES.ph30, STYLES.bgLight]}>

@@ -9,6 +9,22 @@ import {STYLES} from '../Styles';
 export const SignUpPage: React.FC<SignUpProps> = ({navigation, route}) => {
   useSetHeader({
     title: 'Sign Up',
+    icon1: {
+      hidden: false,
+      name: 'left',
+      onPress: () => {
+        navigation.goBack();
+      },
+    },
+    icon2: {
+      hidden: true,
+    },
+    icon3: {
+      hidden: true,
+    },
+    icon4: {
+      hidden: true,
+    },
   });
 
   const toLogin = () => {
@@ -16,15 +32,8 @@ export const SignUpPage: React.FC<SignUpProps> = ({navigation, route}) => {
   };
 
   const toHome = () => {
-    navigation.reset({
-      routes: [
-        {
-          name: 'Drawer',
-          params: {
-            screen: 'Home',
-          },
-        },
-      ],
+    navigation.navigate('Drawer', {
+      screen: 'Home',
     });
   };
 
