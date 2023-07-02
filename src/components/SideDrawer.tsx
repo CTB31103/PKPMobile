@@ -17,7 +17,13 @@ export const SideDrawer = ({
   const {user, setUser} = useUser();
 
   const toAccountInfo = () => {
-    navigation.jumpTo('AccountInfo');
+    navigation.navigate('AccountInfo');
+    navigation.closeDrawer();
+  };
+
+  const toPaymentInfo = () => {
+    navigation.navigate('PaymentInfo');
+    navigation.closeDrawer();
   };
 
   const logout = () => {
@@ -29,10 +35,12 @@ export const SideDrawer = ({
 
   const toLogin = () => {
     navigation.navigate('Login');
+    navigation.closeDrawer();
   };
 
   const toSignUp = () => {
     navigation.navigate('SignUp');
+    navigation.closeDrawer();
   };
 
   return (
@@ -50,6 +58,7 @@ export const SideDrawer = ({
           <>
             <UserPhoto size={2} />
             <SideDrawerOption text="Account Info" onPress={toAccountInfo} />
+            <SideDrawerOption text="Payment Info" onPress={toPaymentInfo} />
           </>
         ) : null}
       </View>
@@ -110,9 +119,10 @@ const SideDrawerOption = ({text, onPress}: SideDrawerOptionProps) => {
       style={({pressed}) => [
         STYLES.width100,
         STYLES.border,
-        STYLES.mv15,
+
         STYLES.pv10,
         {
+          marginTop: 15,
           borderTopWidth: 0,
           borderLeftWidth: 0,
           borderRightWidth: 0,

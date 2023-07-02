@@ -109,4 +109,16 @@ export const STYLES = StyleSheet.create({
   hidden: {opacity: 0},
 
   border: {borderWidth: 2, borderStyle: 'solid', borderColor: COLORS.secondary},
+
+  shadow1: {
+    shadowColor: COLORS.secondary,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 4.65,
+
+    elevation: 8,
+  },
 });

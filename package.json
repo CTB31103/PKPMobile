@@ -10,11 +10,13 @@
     "test": "jest"
   },
   "dependencies": {
+    "@babel/plugin-transform-typescript": "^7.22.5",
     "@react-native-async-storage/async-storage": "^1.18.2",
     "@react-native-masked-view/masked-view": "^0.2.9",
     "@react-navigation/drawer": "^6.6.3",
     "@react-navigation/native": "^6.1.6",
     "@react-navigation/stack": "^6.3.16",
+    "@stripe/stripe-react-native": "^0.28.0",
     "react": "18.2.0",
     "react-native": "0.71.10",
     "react-native-gesture-handler": "^2.12.0",

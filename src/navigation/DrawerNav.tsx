@@ -1,5 +1,5 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {AccountInfoPage, HomePage} from '../pages';
+import {AccountInfoPage, HomePage, PaymentInfoPage} from '../pages';
 import {DrawerNavList} from './types';
 import {SideDrawer} from '../components';
 
@@ -17,7 +17,6 @@ export const DrawerNav = () => {
         unmountOnBlur: true,
       }}>
       <Screen name="Home" component={HomePage} />
-      <Screen name="AccountInfo" component={AccountInfoPage} />
     </Navigator>
   );
 };

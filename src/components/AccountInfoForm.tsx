@@ -22,6 +22,7 @@ type NavigationProp = AccountInfoProps['navigation'];
 
 type AccountInfoFormProps = {
   navigation: NavigationProp;
+  dontShowWarning?: boolean;
 };
 
 export const AccountInfoForm = ({navigation}: AccountInfoFormProps) => {
@@ -123,8 +124,8 @@ export const AccountInfoForm = ({navigation}: AccountInfoFormProps) => {
         name: 'left',
         hidden: false,
         onPress: () => {
-          if (isEdited) return console.log(`Warning Modal`);
-          navigation.jumpTo('Home');
+          if (isEdited) return navigation.navigate('AccountInfoModal');
+          navigation.goBack();
         },
       },
       icon4: {

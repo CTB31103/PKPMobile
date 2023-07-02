@@ -6,3 +6,5 @@ export * from './useStripeSignUp';
 export * from './useQueue';
 export * from './useAccountInfo';
 export * from './useGetUser';
+export * from './useAddCard';
+export * from './useStripeKey';

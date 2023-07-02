@@ -10,12 +10,15 @@ export type RootStackList = {
   SignUp?: {userId: string};
   StripeSignUp?: {userId: string};
   Login: undefined;
+  AccountInfo: undefined;
+  PaymentInfo: undefined;
   Drawer: NavigatorScreenParams<DrawerNavList>;
+  AccountInfoModal: undefined;
+  AddCardModal: undefined;
 };
 
 export type DrawerNavList = {
   Home: undefined;
-  AccountInfo: undefined;
 };
 
 /**
@@ -36,16 +39,35 @@ export type SignUpProps = StackScreenProps<
 
 export type LoginProps = StackScreenProps<RootStackList, 'Login', 'RootStack'>;
 
+export type AccountInfoProps = StackScreenProps<
+  RootStackList,
+  'AccountInfo',
+  'RootStack'
+>;
+
+export type PaymentInfoProps = StackScreenProps<
+  RootStackList,
+  'PaymentInfo',
+  'RootStack'
+>;
+
+export type AccountInfoModalProps = StackScreenProps<
+  RootStackList,
+  'AccountInfoModal',
+  'RootStack'
+>;
+
+export type AddCardModalProps = StackScreenProps<
+  RootStackList,
+  'AddCardModal',
+  'RootStack'
+>;
+
 /**
  * Drawer Nav Types
  */
 
 export type HomeProps = CompositeScreenProps<
   DrawerScreenProps<DrawerNavList, 'Home', 'Drawer'>,
-  StackScreenProps<RootStackList>
->;
-
-export type AccountInfoProps = CompositeScreenProps<
-  DrawerScreenProps<DrawerNavList, 'AccountInfo', 'Drawer'>,
   StackScreenProps<RootStackList>
 >;
