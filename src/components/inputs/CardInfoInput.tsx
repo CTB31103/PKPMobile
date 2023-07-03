@@ -7,45 +7,65 @@ import {
   CardFormView,
 } from '@stripe/stripe-react-native';
 import {STYLES} from '../../Styles';
-import {colorFormatter} from '../../utils';
-import {useOpen} from '../../hooks';
+import {colorFormatter, stringify} from '../../utils';
+import {useOpen, useStripeKey} from '../../hooks';
+import {useEffect, useState} from 'react';
 
-type CardInfoInputProps = {};
+type CardInfoInputProps = {
+  setCardDetails?: (card: CardFieldInput.Details) => void;
+};
 
-export const CardInfoInput = ({}: CardInfoInputProps) => {
+// let index = 0;
+
+export const CardInfoInput = ({setCardDetails}: CardInfoInputProps) => {
   const {isOpen, open, close} = useOpen();
+
+  useStripeKey();
+
+  // const onFocus = () => {
+  //   ();
+  //   // console.log(props);
+  // };
+  // const onBlur = () => {
+  //   ();
+  // };
+
+  // useEffect(() => {
+  //   console.log('Card Input Mount ' + index);
+  //   // console.log(stringify(cardDetails));
+  //   return () => {
+  //     console.log('Card Input Unmount ' + index);
+  //     console.log();
+  //     index++;
+  //   };
+  // });
+
+  const textColor = colorFormatter(isOpen ? 'primary' : 'secondary');
 
   return (
     <View
       style={[
         STYLES.mv10,
         {
-          minHeight: STYLES.fs2.fontSize * 3.5,
+          minHeight: STYLES.fs2.fontSize * 3.25,
         },
       ]}>
-      <Text
-        style={[
-          STYLES.fs1,
-          STYLES.colorSecondary,
-          {marginBottom: 5, paddingLeft: 5},
-        ]}>
+      <Text style={[STYLES.fs1, STYLES.colorSecondary, {paddingLeft: 5}]}>
         Credit/Debit Info
       </Text>
       <CardField
+        postalCodeEnabled={false}
+        onCardChange={setCardDetails}
         onFocus={open}
         onBlur={close}
-        style={[
-          STYLES.flex,
-          STYLES.border,
-          STYLES.rad10,
-          {
-            borderColor: colorFormatter(isOpen ? 'primary' : undefined),
-          },
-        ]}
+        style={[STYLES.flex]}
         cardStyle={{
-          textColor: colorFormatter(isOpen ? 'primary' : 'secondary'),
+          textColor: textColor,
           fontSize: STYLES.fs2.fontSize,
-          placeholderColor: colorFormatter(isOpen ? 'primary' : 'secondary'),
+          borderColor: textColor,
+          borderRadius: 10,
+          borderWidth: 2,
+          placeholderColor: textColor,
         }}
       />
     </View>

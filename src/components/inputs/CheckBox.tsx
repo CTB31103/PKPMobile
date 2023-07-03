@@ -1,4 +1,11 @@
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from 'react-native';
 import React from 'react';
 import {STYLES} from '../../Styles';
 import {useOpen} from '../../hooks';
@@ -8,11 +15,14 @@ type CheckBoxProps = {
   value: boolean;
   onPress: () => void;
   placeHolder?: string;
+  styles?: {
+    view?: StyleProp<ViewStyle>;
+  };
 };
 
-export function CheckBox({value, onPress, placeHolder}: CheckBoxProps) {
+export function CheckBox({value, onPress, placeHolder, styles}: CheckBoxProps) {
   return (
-    <View style={[STYLES.mv10]}>
+    <View style={[STYLES.mv10, styles?.view]}>
       {/* <Text
         style={[
           STYLES.fs1,

@@ -1,7 +1,19 @@
 import React, {useState} from 'react';
 import {IAddress} from '../interfaces';
 
-export const useAddress = (initialAddress?: IAddress) => {
+export type UseAddressValue = IAddress & {
+  address: IAddress;
+  countryOptions: string[];
+  setZip: (val: string) => void;
+  setCountry: (val: string) => void;
+  setCity: (val: string) => void;
+  setState: (val: string) => void;
+  setStreet: (val: string) => void;
+  isValid: () => boolean;
+  setAddress: (val: IAddress) => void;
+};
+
+export const useAddress = (initialAddress?: IAddress): UseAddressValue => {
   const [address, setAddress] = useState<IAddress>(
     initialAddress ?? {
       zip: '14228',
@@ -11,6 +23,8 @@ export const useAddress = (initialAddress?: IAddress) => {
       street: '65 Marine Dr',
     },
   );
+
+  const countryOptions = ['US'];
 
   const setZip = (zip: string) => setAddress(prev => ({...prev, zip}));
   const setCountry = (country: string) =>
@@ -30,6 +44,7 @@ export const useAddress = (initialAddress?: IAddress) => {
 
   return {
     address,
+    countryOptions,
     ...address,
     setZip,
     setCountry,

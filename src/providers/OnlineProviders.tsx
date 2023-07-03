@@ -15,36 +15,35 @@ type OnlineProvidersProps = {
 
 export const OnlineProviders = ({children}: OnlineProvidersProps) => {
   const {safeAreaBottomColor, safeAreaTopColor, barColor} = useAppProvider();
-  const stripeKey = useStripeKey();
 
   return (
     <UserProvider>
       <HeaderProvider>
-        <StripeProvider
+        {/* <StripeProvider
           merchantIdentifier="org.reactjs.native.example.pkp-mobile"
-          publishableKey={stripeKey}>
-          <NavigationContainer>
-            <SafeAreaView
-              style={[{flex: 0, backgroundColor: safeAreaTopColor}]}
+          publishableKey={stripeKey}> */}
+        <NavigationContainer>
+          <SafeAreaView
+            style={[{flex: 0, backgroundColor: safeAreaTopColor}]}
+          />
+          <SafeAreaView
+            style={[
+              STYLES.flex,
+              STYLES.page,
+              STYLES.pv30,
+              {
+                backgroundColor: safeAreaBottomColor,
+              },
+            ]}>
+            <StatusBar
+              animated
+              barStyle={barColor}
+              backgroundColor={COLORS.primary}
             />
-            <SafeAreaView
-              style={[
-                STYLES.flex,
-                STYLES.page,
-                STYLES.pv30,
-                {
-                  backgroundColor: safeAreaBottomColor,
-                },
-              ]}>
-              <StatusBar
-                animated
-                barStyle={barColor}
-                backgroundColor={COLORS.primary}
-              />
-              {children}
-            </SafeAreaView>
-          </NavigationContainer>
-        </StripeProvider>
+            {children}
+          </SafeAreaView>
+        </NavigationContainer>
+        {/* </StripeProvider> */}
       </HeaderProvider>
     </UserProvider>
   );

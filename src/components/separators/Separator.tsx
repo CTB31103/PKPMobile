@@ -1,11 +1,11 @@
-import {StyleSheet, Text, View, ViewStyle} from 'react-native';
+import {StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native';
 import React from 'react';
-import {STYLES} from '../Styles';
-import {colorFormatter} from '../utils';
+import {STYLES} from '../../Styles';
+import {colorFormatter} from '../../utils';
 
 type SeparatorProps = {
   opaque?: boolean;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 };
 
 export function Separator({opaque, style}: SeparatorProps) {

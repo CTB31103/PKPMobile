@@ -2,7 +2,6 @@ export * from './Collapsable';
 export * from './Header';
 export * from './Icons';
 export * from './LoginForm';
-export * from './Separator';
 export * from './SignUpForm';
 export * from './StripeSignUpForm';
 export * from './buttons';

@@ -12,7 +12,7 @@ import Animated, {useAnimatedStyle} from 'react-native-reanimated';
 import {STYLES} from '../../Styles';
 import {colorFormatter} from '../../utils';
 
-type AllIconProps = {
+export type AllIconProps = {
   size: number;
   color: string;
 };

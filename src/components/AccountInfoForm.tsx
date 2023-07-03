@@ -9,7 +9,7 @@ import {
 } from '../hooks';
 import {STYLES, ScreenHeight} from '../Styles';
 import {UserPhoto} from './UserPhoto';
-import {TitleHeader} from './TitleHeader';
+import {TitleHeader} from './separators/TitleHeader';
 import React from 'react';
 import {useUser} from '../providers';
 import {IMember, UserKind} from '../interfaces';

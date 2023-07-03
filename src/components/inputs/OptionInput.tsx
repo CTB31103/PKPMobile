@@ -66,7 +66,7 @@ export const OptionInput = ({
     toggle();
   };
   return (
-    <View>
+    <View style={[STYLES.mv10]}>
       <Pressable
         onPress={toggle}
         style={({pressed}) => []}

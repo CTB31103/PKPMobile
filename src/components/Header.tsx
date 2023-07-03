@@ -3,7 +3,7 @@ import React from 'react';
 
 import {STYLES, ScreenWidth} from '../Styles';
 import {TapIcon} from './Icons';
-import {Separator} from './Separator';
+import {Separator} from './separators/Separator';
 import {sentanceShortener} from '../utils';
 import {HeaderIconProps, useHeader} from '../providers';
 

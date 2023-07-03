@@ -1,11 +1,20 @@
-import {Pressable, StyleSheet, Text, View, ViewStyle} from 'react-native';
+import {
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from 'react-native';
 import React from 'react';
 
 import {BaseButtonProps} from './types';
 import {colorFormatter} from '../../utils';
 import {STYLES} from '../../Styles';
+import {Loading} from '../Icons';
 
 type BorderButtonProps = BaseButtonProps & {
+  loading?: boolean;
   colors?: {
     active?: {
       border?: string;
@@ -19,13 +28,17 @@ type BorderButtonProps = BaseButtonProps & {
     };
   };
   styles?: {
+    both?: {
+      root?: StyleProp<ViewStyle>;
+      text?: StyleProp<ViewStyle>;
+    };
     active?: {
-      root?: ViewStyle;
-      text?: ViewStyle;
+      root?: StyleProp<ViewStyle>;
+      text?: StyleProp<ViewStyle>;
     };
     inactive?: {
-      root?: ViewStyle;
-      text?: ViewStyle;
+      root?: StyleProp<ViewStyle>;
+      text?: StyleProp<ViewStyle>;
     };
   };
 };
@@ -35,6 +48,7 @@ export function BorderButton({
   onPress,
   styles,
   colors,
+  loading,
 }: BorderButtonProps) {
   return (
     <Pressable
@@ -56,22 +70,28 @@ export function BorderButton({
             : colorFormatter(colors?.inactive?.background ?? undefined),
         },
         pressed ? styles?.active?.root : styles?.inactive?.root,
+        styles?.both?.root,
       ]}
-      children={({pressed}) => (
-        <Text
-          style={[
-            STYLES.fs2,
-            pressed ? STYLES.colorWhite : STYLES.colorSecondary,
-            {
-              color: pressed
-                ? colorFormatter(colors?.active?.text ?? 'white')
-                : colorFormatter(colors?.inactive?.text ?? 'secondary'),
-            },
-            pressed ? styles?.active?.text : styles?.inactive?.text,
-          ]}>
-          {text}
-        </Text>
-      )}
+      children={({pressed}) =>
+        !loading ? (
+          <Text
+            style={[
+              STYLES.fs2,
+              pressed ? STYLES.colorWhite : STYLES.colorSecondary,
+              {
+                color: pressed
+                  ? colorFormatter(colors?.active?.text ?? 'white')
+                  : colorFormatter(colors?.inactive?.text ?? 'secondary'),
+              },
+              pressed ? styles?.active?.text : styles?.inactive?.text,
+              styles?.both?.text,
+            ]}>
+            {text}
+          </Text>
+        ) : (
+          <Loading color="secondary" />
+        )
+      }
     />
   );
 }
