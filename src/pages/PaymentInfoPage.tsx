@@ -1,15 +1,16 @@
 import {Text, View} from 'react-native';
 import {STYLES, ScreenWidth} from '../Styles';
-import {useSetHeader} from '../hooks';
+import {useMustBeUserKind, useSetHeader} from '../hooks';
 import {PaymentInfoProps} from '../navigation';
 import {useUser} from '../providers';
 import {UserKind} from '../interfaces';
-import {AddCardInfo, CardInfo} from '../components';
+import {AddCardInfo, CardInfo, CardList} from '../components';
 import {ScrollView} from 'react-native-gesture-handler';
 
 export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
-  const {user} = useUser();
-  const isMember = user?.userKind === UserKind.Member;
+  const {member, customer, user, isMember} = useMustBeUserKind({});
+
+  let cards = customer.cards.sort((a, b) => (b.defaultMethod ? 1 : -1));
 
   useSetHeader(
     {
@@ -72,14 +73,11 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   // }, []);
 
   return (
-    <ScrollView style={[STYLES.page, STYLES.bgLight]}>
-      <ScrollView horizontal style={[STYLES.flexRow, STYLES.pv30]}>
-        <AddCardInfo onPress={toAddCard} />
-        <CardInfo type="blue" />
-        <CardInfo />
-        <CardInfo />
-      </ScrollView>
-      {isMember ? <></> : null}
-    </ScrollView>
+    <View style={[STYLES.page]}>
+      <CardList horizontal cards={cards} toAddCard={toAddCard} />
+      <View style={[STYLES.flex]}>
+        <Text>Hello</Text>
+      </View>
+    </View>
   );
 };

@@ -1,11 +1,11 @@
 export enum PaymentKind {
-  Bank = "BANK",
-  Card = "CARD",
+  Bank = 'BANK',
+  Card = 'CARD',
 }
 
 export enum BankStatus {
-  New = "New",
-  Err = "Error",
+  New = 'New',
+  Err = 'Error',
 }
 
 export interface IPaymentInfo {
@@ -16,6 +16,7 @@ export interface IPaymentInfo {
   country: string;
   defaultMethod: boolean;
   disabled: boolean;
+  name: string;
 }
 
 export interface ICardInfo extends IPaymentInfo {

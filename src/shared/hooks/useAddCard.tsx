@@ -71,6 +71,7 @@ export const useAddCard = () => {
 
     socket.on('user:card:setup:fail', msg => {
       console.log('Secret Error: ' + msg);
+      setError(prev => ({...prev, server: msg}));
       setClientSecret(null);
     });
 
@@ -82,6 +83,7 @@ export const useAddCard = () => {
 
     socket.on('user:card:add:fail', msg => {
       console.log('Add Card To User Error: ' + msg);
+      setError(prev => ({...prev, server: msg}));
       setLoading(false);
       setSuccess(false);
     });
@@ -124,8 +126,6 @@ export const useAddCard = () => {
     };
 
     let callBack = async () => {
-      console.log('Confirming Request');
-      console.log();
       const {error: methodError, paymentMethod} = await createPaymentMethod(
         {
           paymentMethodType: 'Card',
@@ -143,6 +143,7 @@ export const useAddCard = () => {
         console.log('Create Method Error: ' + methodError.message);
         console.log(stringify(methodError));
         console.log();
+        setError(prev => ({...prev, paymentMethod: methodError.message}));
         setLoading(false);
         return;
       }
@@ -151,6 +152,10 @@ export const useAddCard = () => {
         console.log('Create Method Error: Payment Method DNE');
         // console.log(stringify(methodError));
         console.log();
+        setError(prev => ({
+          ...prev,
+          paymentMethod: 'Something went Wrong Adding your card',
+        }));
         setLoading(false);
         return;
       }
@@ -174,6 +179,7 @@ export const useAddCard = () => {
         console.log('Confirm Setup Error: ' + setupError.message);
         console.log(stringify(setupError));
         console.log();
+        setError(prev => ({...prev, setupIntent: setupError.message}));
         setLoading(false);
         return;
       }
@@ -207,11 +213,13 @@ export const useAddCard = () => {
 
     console.log(isEmpty(name));
 
+    if (!socket) setError(prev => ({...prev, socket: true}));
     if (!clientSecret) setError(prev => ({...prev, clientSecret: true}));
     if (!user) setError(prev => ({...prev, user: true}));
 
     if (!clientSecret) return false;
     if (!user) return false;
+    if (!socket) return false;
 
     if (isEmpty(name)) setError(prev => ({...prev, name: true}));
     if (isEmpty(name)) return false;
@@ -268,6 +276,7 @@ export const useAddCard = () => {
     if (!cardDetails) return;
     let choosenAddress: IAddress = chooseAddressFromFill();
     const data = {
+      name,
       currency,
       defaultMethod,
       expiryMonth: cardDetails.expiryMonth,

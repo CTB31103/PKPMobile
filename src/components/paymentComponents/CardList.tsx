@@ -1,0 +1,90 @@
+import {Animated, ScrollView, View} from 'react-native';
+import {AddCardInfo} from './AddCardInfo';
+import {STYLES, ScreenHeight} from '../../Styles';
+import {ICardInfo} from '../../interfaces';
+import {CardInfo} from './CardInfo';
+import {FlatList} from 'react-native-gesture-handler';
+import {useDims} from '../../hooks';
+
+type CardListProps = {
+  cards: ICardInfo[];
+  horizontal?: boolean;
+  toAddCard?: () => void;
+};
+
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
+
+export const CardList = ({cards, toAddCard, horizontal}: CardListProps) => {
+  const {dims, onLayout} = useDims();
+  const y = new Animated.Value(0);
+  const x = new Animated.Value(0);
+
+  const onScroll = Animated.event([{nativeEvent: {contentOffset: {y, x}}}], {
+    useNativeDriver: true,
+  });
+
+  const addCardData: ICardInfo = {
+    paymentId: 'Add Card',
+    brand: '',
+    expiryMonth: 0,
+    expiryYear: 0,
+    paymentKind: '',
+    lastFour: '',
+    currency: '',
+    country: '',
+    defaultMethod: false,
+    disabled: false,
+    name: '',
+  };
+
+  return (
+    <AnimatedFlatList
+      scrollEventThrottle={16}
+      {...{onScroll}}
+      // bounces={false}
+      onLayout={onLayout}
+      horizontal={horizontal}
+      data={toAddCard ? [addCardData, ...cards] : cards}
+      keyExtractor={item => (item as ICardInfo).paymentId}
+      pagingEnabled={horizontal}
+      style={[
+        STYLES.pv5,
+        {
+          maxHeight: horizontal ? 275 : undefined,
+        },
+      ]}
+      contentContainerStyle={{
+        maxHeight: horizontal ? 250 : undefined,
+        alignItems: horizontal ? 'flex-end' : undefined,
+      }}
+      decelerationRate={0.01}
+      ListFooterComponent={
+        <View style={horizontal ? {width: 75} : {height: 500}} />
+      }
+      renderItem={({item: card, index}) => {
+        return (
+          <View key={(card as ICardInfo).paymentId}>
+            {(card as ICardInfo).paymentId === 'Add Card' ? (
+              <AddCardInfo
+                containerHeight={dims.height}
+                index={index}
+                y={horizontal ? undefined : y}
+                x={horizontal ? x : undefined}
+                onPress={toAddCard}
+              />
+            ) : (
+              <CardInfo
+                containerHeight={dims.height}
+                index={index}
+                cardInfo={card as ICardInfo}
+                type={(card as ICardInfo).defaultMethod ? 'blue' : 'light'}
+                y={horizontal ? undefined : y}
+                x={horizontal ? x : undefined}
+              />
+            )}
+          </View>
+        );
+      }}
+    />
+  );
+};

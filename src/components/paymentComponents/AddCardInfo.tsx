@@ -1,15 +1,31 @@
-import {Text, View} from 'react-native';
+import {Animated, Text, View} from 'react-native';
 import {CardInfoCard} from './CardInfoCard';
 import {STYLES} from '../../Styles';
 import {MyIcon} from '../Icons';
 
 type AddCardInfoProps = {
   onPress?: () => void;
+  y?: Animated.Value;
+  x?: Animated.Value;
+  index: number;
+  containerHeight?: number;
 };
 
-export const AddCardInfo = ({onPress}: AddCardInfoProps) => {
+export const AddCardInfo = ({
+  onPress,
+  x,
+  y,
+  index,
+  containerHeight,
+}: AddCardInfoProps) => {
   return (
-    <CardInfoCard onPress={onPress} color="secondary-opaque">
+    <CardInfoCard
+      containerHeight={containerHeight}
+      index={index}
+      y={y}
+      x={x}
+      onPress={onPress}
+      color="secondary-opaque">
       <View
         style={[
           STYLES.flexCol,

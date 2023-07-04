@@ -1,4 +1,4 @@
-import {Text, View} from 'react-native';
+import {Animated, Text, View} from 'react-native';
 import {STYLES, ScreenHeight, ScreenWidth} from '../../Styles';
 import {CardInfoCard} from './CardInfoCard';
 import {TapIcon} from '../Icons';
@@ -9,15 +9,32 @@ type CardInfoProps = {
   type?: 'light' | 'blue';
   cardInfo?: ICardInfo;
   onPress?: () => void;
+  y?: Animated.Value;
+  x?: Animated.Value;
+  index: number;
+  containerHeight?: number;
 };
 
-export const CardInfo = ({type = 'light'}: CardInfoProps) => {
+export const CardInfo = ({
+  type = 'light',
+  cardInfo,
+  y,
+  x,
+  index,
+  containerHeight,
+}: CardInfoProps) => {
   const isLight = type === 'light';
 
   const backgroundColor = isLight ? 'white' : 'primary-opaque';
 
   return (
-    <CardInfoCard color={backgroundColor}>
+    <CardInfoCard
+      containerHeight={containerHeight}
+      y={y}
+      x={x}
+      index={index}
+      isDefault={type === 'blue'}
+      color={backgroundColor}>
       <View
         style={[
           STYLES.flexCol,
@@ -39,14 +56,9 @@ export const CardInfo = ({type = 'light'}: CardInfoProps) => {
               STYLES.bold,
               STYLES.fs3,
             ]}>
-            Card Type
+            {cardInfo?.brand ?? 'Card Type'}
           </Text>
-          <View
-            style={[
-              STYLES.center,
-              // STYLES.shadow1,
-              // {backgroundColor: colorFormatter(backgroundColor), opacity: 0},
-            ]}>
+          <View style={[STYLES.center]}>
             <TapIcon
               name="trash"
               size={STYLES.fs3.fontSize}
@@ -72,7 +84,7 @@ export const CardInfo = ({type = 'light'}: CardInfoProps) => {
                 STYLES.shadow1,
                 STYLES.bold,
               ]}>
-              **** **** **** 1212
+              {`**** **** **** ${cardInfo?.lastFour ?? '1212'}`}
             </Text>
             <Text
               style={[
@@ -81,7 +93,9 @@ export const CardInfo = ({type = 'light'}: CardInfoProps) => {
                 STYLES.shadow1,
                 STYLES.bold,
               ]}>
-              05/24
+              {`${cardInfo?.expiryMonth ?? '05'}/${
+                cardInfo?.expiryYear ?? '24'
+              }`}
             </Text>
           </View>
           <View
@@ -95,7 +109,7 @@ export const CardInfo = ({type = 'light'}: CardInfoProps) => {
                 STYLES.fs2,
                 isLight ? STYLES.colorSecondary : STYLES.colorWhite,
               ]}>
-              John Doe
+              {cardInfo?.name ?? 'John Doe'}
             </Text>
           </View>
         </View>
