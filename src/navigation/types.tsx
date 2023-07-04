@@ -14,6 +14,7 @@ export type RootStackList = {
   PaymentInfo: undefined;
   Drawer: NavigatorScreenParams<DrawerNavList>;
   AccountInfoModal: undefined;
+  AddBankModal: undefined;
   AddCardModal: undefined;
 };
 
@@ -60,6 +61,12 @@ export type AccountInfoModalProps = StackScreenProps<
 export type AddCardModalProps = StackScreenProps<
   RootStackList,
   'AddCardModal',
+  'RootStack'
+>;
+
+export type AddBankModalProps = StackScreenProps<
+  RootStackList,
+  'AddBankModal',
   'RootStack'
 >;
 

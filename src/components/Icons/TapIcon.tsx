@@ -1,6 +1,5 @@
 import {Pressable, StyleSheet, Text, View, ViewStyle} from 'react-native';
 import React from 'react';
-
 import {MyIcon, IconNames} from './MyIcon';
 import {STYLES} from '../../Styles';
 
@@ -41,7 +40,9 @@ export function TapIcon({
       children={({pressed}) => (
         <MyIcon
           name={name}
-          size={pressed ? size ?? STYLES.fs1.fontSize * 1.5 : size}
+          size={
+            pressed ? (size ? size * 1.1 : STYLES.fs2.fontSize * 1.1) : size
+          }
           backgroundColor={
             pressed ? backgroundColor?.active : backgroundColor?.inactive
           }

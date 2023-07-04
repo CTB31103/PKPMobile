@@ -10,11 +10,17 @@ type CardListProps = {
   cards: ICardInfo[];
   horizontal?: boolean;
   toAddCard?: () => void;
+  onCardPress: (paymentId: string) => void;
 };
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
 
-export const CardList = ({cards, toAddCard, horizontal}: CardListProps) => {
+export const CardList = ({
+  cards,
+  toAddCard,
+  onCardPress,
+  horizontal,
+}: CardListProps) => {
   const {dims, onLayout} = useDims();
   const y = new Animated.Value(0);
   const x = new Animated.Value(0);
@@ -76,6 +82,7 @@ export const CardList = ({cards, toAddCard, horizontal}: CardListProps) => {
               <CardInfo
                 containerHeight={dims.height}
                 index={index}
+                onPress={() => onCardPress((card as ICardInfo).paymentId)}
                 cardInfo={card as ICardInfo}
                 type={(card as ICardInfo).defaultMethod ? 'blue' : 'light'}
                 y={horizontal ? undefined : y}

@@ -14,7 +14,12 @@ import {DrawerNav} from './DrawerNav';
 import Toast from 'react-native-toast-message';
 import {useAutoLogin, useToast} from '../hooks';
 import {useUser} from '../providers';
-import {AccountInfoModal, AddCardModal, Header} from '../components';
+import {
+  AccountInfoModal,
+  AddBankModal,
+  AddCardModal,
+  Header,
+} from '../components';
 
 const {Navigator, Screen, Group} = createStackNavigator<RootStackList>();
 
@@ -46,6 +51,11 @@ const RootStack = () => {
             headerShown: false,
           }}>
           <Screen name="AccountInfoModal" component={AccountInfoModal} />
+          <Screen
+            options={{headerShown: true}}
+            name={'AddBankModal'}
+            component={AddBankModal}
+          />
           <Screen
             options={{headerShown: true}}
             name="AddCardModal"

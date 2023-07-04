@@ -30,6 +30,7 @@ export const AddCardModal = ({navigation}: AddCardModalProps) => {
       },
     },
     [],
+    50,
   );
 
   return (

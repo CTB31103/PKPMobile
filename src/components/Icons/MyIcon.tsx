@@ -58,6 +58,7 @@ export type IconNames =
   | 'home'
   | 'bell'
   | 'buisness'
+  | 'bank'
   | 'stack';
 
 const AllIcons = {
@@ -85,6 +86,7 @@ const AllIcons = {
   ),
 
   trash: (props: AllIconProps) => <MatCommIcon {...props} name="trash-can" />,
+  bank: (props: AllIconProps) => <MatCommIcon {...props} name="bank" />,
   close: (props: AllIconProps) => <MatCommIcon {...props} name="close-thick" />,
   ticket: (props: AllIconProps) => (
     <MatCommIcon {...props} name="ticket-confirmation" />

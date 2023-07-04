@@ -16,6 +16,8 @@ type OnlineProvidersProps = {
 export const OnlineProviders = ({children}: OnlineProvidersProps) => {
   const {safeAreaBottomColor, safeAreaTopColor, barColor} = useAppProvider();
 
+  useStripeKey();
+
   return (
     <UserProvider>
       <HeaderProvider>

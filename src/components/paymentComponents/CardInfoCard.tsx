@@ -130,14 +130,12 @@ export const CardInfoCard = ({
           transform,
         },
       ]}>
-      <Pressable
-        style={({pressed}) => [
+      <View
+        style={[
           {
             width: ScreenWidth,
-            opacity: onPress && pressed ? 0.9 : undefined,
           },
-        ]}
-        onPress={onPress}>
+        ]}>
         <Animated.View
           style={[
             STYLES.center,
@@ -171,9 +169,10 @@ export const CardInfoCard = ({
                 height: cardHeight,
               },
             ]}>
-            <View
+            <Pressable
+              onPress={onPress}
               onLayout={onLayout}
-              style={[
+              style={({pressed}) => [
                 STYLES.width100,
                 STYLES.height100,
                 STYLES.pv15,
@@ -182,13 +181,14 @@ export const CardInfoCard = ({
 
                 {
                   backgroundColor: color ? colorFormatter(color) : undefined,
+                  opacity: onPress && pressed ? 0.75 : undefined,
                 },
               ]}>
               {children}
-            </View>
+            </Pressable>
           </View>
         </Animated.View>
-      </Pressable>
+      </View>
     </Animated.View>
   );
 };

@@ -4,14 +4,24 @@ import {useFocusEffect} from '@react-navigation/native';
 
 import {SetHeaderProps, useHeader} from '../providers';
 
-export const useSetHeader = (options: SetHeaderProps, dependencies?: any[]) => {
+export const useSetHeader = (
+  options: SetHeaderProps,
+  dependencies?: any[],
+  timeout?: number,
+) => {
   const {setHeader} = useHeader();
 
   const headerSetup = useCallback(() => {
     // console.log('Screen Focused');
-    setHeader(options);
+    if (!timeout) setHeader(options);
+
+    let clearFn = setTimeout(() => {
+      setHeader(options);
+    }, timeout);
+
     return () => {
       // console.log('Screen Unfocus');
+      if (!timeout) clearTimeout(clearFn);
     };
   }, dependencies ?? []);
 

@@ -21,6 +21,7 @@ export const CardInfo = ({
   y,
   x,
   index,
+  onPress,
   containerHeight,
 }: CardInfoProps) => {
   const isLight = type === 'light';
@@ -29,6 +30,7 @@ export const CardInfo = ({
 
   return (
     <CardInfoCard
+      onPress={onPress}
       containerHeight={containerHeight}
       y={y}
       x={x}

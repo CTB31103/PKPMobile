@@ -4,8 +4,15 @@ import {useMustBeUserKind, useSetHeader} from '../hooks';
 import {PaymentInfoProps} from '../navigation';
 import {useUser} from '../providers';
 import {UserKind} from '../interfaces';
-import {AddCardInfo, CardInfo, CardList} from '../components';
+import {
+  AddBankInfo,
+  AddCardInfo,
+  BankInfo,
+  CardInfo,
+  CardList,
+} from '../components';
 import {ScrollView} from 'react-native-gesture-handler';
+import {TitleHeader} from '../components/separators';
 
 export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   const {member, customer, user, isMember} = useMustBeUserKind({});
@@ -39,44 +46,25 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
     navigation.navigate('AddCardModal');
   };
 
-  /**
-   * Card Scroll View
-   */
-
-  // const translateX = useSharedValue(0);
-
-  // const panGesture = Gesture.Pan()
-  //   .onBegin(e => {
-  //     'worklet';
-  //     // console.log(stringify(e));
-  //     // console.log('Begin At');
-  //     // console.log();
-  //   })
-  //   .onUpdate(e => {
-  //     translateX.value = e.absoluteX;
-  //   })
-  //   .onEnd(e => {
-  //     'worklet';
-  //     // console.log(stringify(e));
-  //     // console.log('Ended At');
-  //     // console.log();
-  //   });
-
-  // const animatedStyle = useAnimatedStyle(() => {
-  //   return {
-  //     transform: [
-  //       {
-  //         translateX: translateX.value,
-  //       },
-  //     ],
-  //   };
-  // }, []);
+  const toAddBank = () => {
+    navigation.navigate('AddBankModal');
+  };
 
   return (
     <View style={[STYLES.page]}>
-      <CardList horizontal cards={cards} toAddCard={toAddCard} />
-      <View style={[STYLES.flex]}>
-        <Text>Hello</Text>
+      <CardList
+        onCardPress={id => {
+          console.log(id);
+          console.log();
+        }}
+        horizontal
+        cards={cards}
+        toAddCard={toAddCard}
+      />
+      <View style={[STYLES.ph30]}>
+        <TitleHeader title="Payout Info" />
+        <AddBankInfo onPress={toAddBank} />
+        <BankInfo />
       </View>
     </View>
   );

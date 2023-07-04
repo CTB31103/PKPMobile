@@ -20,7 +20,7 @@ type CardInfoInputProps = {
 export const CardInfoInput = ({setCardDetails}: CardInfoInputProps) => {
   const {isOpen, open, close} = useOpen();
 
-  useStripeKey();
+  // useStripeKey();
 
   // const onFocus = () => {
   //   ();
