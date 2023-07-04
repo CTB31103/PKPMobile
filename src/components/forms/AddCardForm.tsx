@@ -5,20 +5,20 @@ import {
   CheckBox,
   OptionInput,
   TextInp,
-} from './inputs';
+} from '../inputs';
 import {
   useAddCard,
   useErrorMessage,
   useRunAfter,
   useSuccess,
   useToast,
-} from '../hooks';
-import {STYLES, ScreenHeight} from '../Styles';
-import {BorderButton} from './buttons';
-import {useUser} from '../providers';
-import {IMember, UserKind} from '../interfaces';
-import {Collapsable} from './Collapsable';
-import {TitleHeader} from './separators/TitleHeader';
+} from '../../hooks';
+import {STYLES, ScreenHeight} from '../../Styles';
+import {BorderButton} from '../buttons';
+import {useUser} from '../../providers';
+import {IMember, UserKind} from '../../interfaces';
+import {Collapsable} from '../Collapsable';
+import {TitleHeader} from '../separators/TitleHeader';
 
 type AddCardFormProps = {
   goBack: () => void;

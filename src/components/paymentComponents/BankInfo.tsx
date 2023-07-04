@@ -1,43 +1,50 @@
 import {Pressable, Text, View} from 'react-native';
 import {STYLES, ScreenHeight} from '../../Styles';
 import {MyIcon, TapIcon} from '../Icons';
+import {IBankAccount} from '../../interfaces';
 
 type BankInfoProps = {
   onPress?: () => void;
+  bank: IBankAccount;
 };
 
-export const BankInfoHeight = ScreenHeight / 10;
+export const BankInfoHeight = ScreenHeight * 0.1;
 
-export const BankInfo = ({onPress}: BankInfoProps) => {
+export const BankInfo = ({onPress, bank}: BankInfoProps) => {
   return (
-    <View style={[STYLES.bgLight, STYLES.rad10, STYLES.mv15, STYLES.shadow1]}>
-      <Pressable
-        onPress={onPress}
-        style={({pressed}) => [
-          STYLES.flexRow,
+    <Pressable
+      onPress={onPress}
+      style={({pressed}) => [
+        STYLES.mv15,
+        STYLES.rad10,
+        STYLES.bgPrimary,
+        {
+          opacity: pressed ? 0.75 : 1,
+          minHeight: BankInfoHeight,
+        },
+      ]}>
+      <View
+        style={[
+          STYLES.flex,
+          STYLES.bgWhite,
           STYLES.ph10,
-
           STYLES.pv10,
           STYLES.rad10,
-          STYLES.bgWhite,
-          {
-            justifyContent: 'center',
-            height: BankInfoHeight,
-            opacity: pressed ? 0.75 : 1,
-          },
+          STYLES.shadow1,
+          STYLES.flexRow,
         ]}>
         <View style={[STYLES.center]}>
           <MyIcon name="bank" size={STYLES.fs3.fontSize} />
         </View>
-        <View style={[STYLES.mh15, STYLES.flex]}>
+        <View style={[STYLES.mh15, {justifyContent: 'center'}, STYLES.flex]}>
           <Text style={[STYLES.fs2, STYLES.colorSecondary, STYLES.bold]}>
-            Bank Name
+            {bank.bankName}
+          </Text>
+          <Text style={[STYLES.fs1, STYLES.mv5, STYLES.colorSecondary]}>
+            {bank.routingNumber}
           </Text>
           <Text style={[STYLES.fs1, STYLES.colorSecondary]}>
-            Routing Number
-          </Text>
-          <Text style={[STYLES.fs1, STYLES.colorSecondary]}>
-            Account Number Last Four
+            *****{bank.lastFour}
           </Text>
         </View>
         <View>
@@ -47,7 +54,7 @@ export const BankInfo = ({onPress}: BankInfoProps) => {
             color={{active: 'teritiary', inactive: 'secondary'}}
           />
         </View>
-      </Pressable>
-    </View>
+      </View>
+    </Pressable>
   );
 };

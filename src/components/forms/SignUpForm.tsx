@@ -8,12 +8,12 @@ import {
   useSuccess,
   useToast,
   useRunAfter,
-} from '../hooks';
-import {BorderButton} from './buttons';
-import {useUser} from '../providers';
-import {CheckBox, TextInp} from './inputs';
-import {Collapsable} from './Collapsable';
-import {STYLES, ScreenHeight} from '../Styles';
+} from '../../hooks';
+import {BorderButton} from '../buttons';
+import {useUser} from '../../providers';
+import {CheckBox, TextInp} from '../inputs';
+import {Collapsable} from '../Collapsable';
+import {STYLES, ScreenHeight} from '../../Styles';
 
 type SignUpFormProps = {
   toLogin: () => void;

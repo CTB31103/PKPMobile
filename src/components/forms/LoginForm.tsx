@@ -1,19 +1,19 @@
 import {StyleSheet, Text, View} from 'react-native';
 import React, {useEffect} from 'react';
 
-import {TextInp} from './inputs';
-import {BorderButton} from './buttons';
+import {TextInp} from '../inputs';
+import {BorderButton} from '../buttons';
 import {
   LoginErrorType,
   useErrorMessage,
   useLogin,
   useSuccess,
   useUserStorage,
-} from '../hooks';
-import {LoginError} from './errors';
-import {STYLES, ScreenHeight} from '../Styles';
-import {useToast} from '../hooks';
-import {useUser} from '../providers';
+} from '../../hooks';
+import {LoginError} from '../errors';
+import {STYLES, ScreenHeight} from '../../Styles';
+import {useToast} from '../../hooks';
+import {useUser} from '../../providers';
 
 type LoginFormProps = {
   toSignUp: () => void;

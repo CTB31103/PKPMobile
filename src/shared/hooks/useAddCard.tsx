@@ -36,6 +36,7 @@ export const useAddCard = () => {
   const {user, setUser} = useUser();
   const isMember = user?.userKind === UserKind.Member;
   const member = user as IMember;
+
   const {createPaymentMethod} = useStripe();
   const {confirmSetupIntent} = useConfirmSetupIntent();
 

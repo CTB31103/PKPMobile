@@ -18,6 +18,7 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   const {member, customer, user, isMember} = useMustBeUserKind({});
 
   let cards = customer.cards.sort((a, b) => (b.defaultMethod ? 1 : -1));
+  let banks = isMember ? member.bankAccounts : [];
 
   useSetHeader(
     {
@@ -51,7 +52,7 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   };
 
   return (
-    <View style={[STYLES.page]}>
+    <ScrollView style={[STYLES.page]}>
       <CardList
         onCardPress={id => {
           console.log(id);
@@ -64,8 +65,10 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
       <View style={[STYLES.ph30]}>
         <TitleHeader title="Payout Info" />
         <AddBankInfo onPress={toAddBank} />
-        <BankInfo />
+        {banks.map(bank => (
+          <BankInfo bank={bank} key={bank.paymentId} />
+        ))}
       </View>
-    </View>
+    </ScrollView>
   );
 };

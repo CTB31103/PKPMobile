@@ -56,7 +56,7 @@ export const CardList = ({
       style={[
         STYLES.pv5,
         {
-          maxHeight: horizontal ? 275 : undefined,
+          minHeight: horizontal ? ScreenHeight * 0.3 : undefined,
         },
       ]}
       contentContainerStyle={{

@@ -4,7 +4,7 @@ import {useSetHeader} from '../../hooks';
 import {AddCardModalProps} from '../../navigation';
 import {STYLES} from '../../Styles';
 import React from 'react';
-import {AddCardForm} from '../AddCardForm';
+import {AddCardForm} from '../forms';
 
 export const AddCardModal = ({navigation}: AddCardModalProps) => {
   const goBack = () => {

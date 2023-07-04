@@ -1,21 +1,21 @@
 import {StyleSheet, Text, View} from 'react-native';
 import React, {useCallback, useEffect} from 'react';
 
-import {OptionInput, TextInp} from './inputs';
+import {OptionInput, TextInp} from '../inputs';
 import {
   StripeSignUpErrorType,
   useErrorMessage,
   useStripeSignUp,
   useSuccess,
   useToast,
-} from '../hooks';
-import {BuisnessType} from '../interfaces';
-import {capitalizeWords} from '../utils';
-import {Collapsable} from './Collapsable';
-import {ScreenHeight} from '../Styles';
-import {StripeSignUpError} from './errors';
-import {BorderButton} from './buttons';
-import {useUser} from '../providers';
+} from '../../hooks';
+import {BuisnessType} from '../../interfaces';
+import {capitalizeWords} from '../../utils';
+import {Collapsable} from '../Collapsable';
+import {ScreenHeight} from '../../Styles';
+import {StripeSignUpError} from '../errors';
+import {BorderButton} from '../buttons';
+import {useUser} from '../../providers';
 import {useFocusEffect} from '@react-navigation/core';
 
 type StripeSignUpFormProps = {

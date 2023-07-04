@@ -1,22 +1,22 @@
 import {Text, View} from 'react-native';
-import {TextInp} from './inputs';
+import {TextInp} from '../inputs';
 import {
   useAccountInfo,
   useErrorMessage,
   useSetHeader,
   useSuccess,
   useToast,
-} from '../hooks';
-import {STYLES, ScreenHeight} from '../Styles';
-import {UserPhoto} from './UserPhoto';
-import {TitleHeader} from './separators/TitleHeader';
+} from '../../hooks';
+import {STYLES, ScreenHeight} from '../../Styles';
+import {UserPhoto} from '../UserPhoto';
+import {TitleHeader} from '../separators/TitleHeader';
 import React from 'react';
-import {useUser} from '../providers';
-import {IMember, UserKind} from '../interfaces';
-import {Collapsable} from './Collapsable';
-import {BorderButton} from './buttons';
-import {stringify} from '../utils';
-import {AccountInfoProps} from '../navigation';
+import {useUser} from '../../providers';
+import {IMember, UserKind} from '../../interfaces';
+import {Collapsable} from '../Collapsable';
+import {BorderButton} from '../buttons';
+import {stringify} from '../../utils';
+import {AccountInfoProps} from '../../navigation';
 
 type NavigationProp = AccountInfoProps['navigation'];
 

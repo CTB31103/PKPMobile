@@ -10,3 +10,4 @@ export * from './useAddCard';
 export * from './useStripeKey';
 export * from './useMustUserKind';
 export * from './useDims';
+export * from './useAddBank';

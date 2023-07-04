@@ -1,7 +1,9 @@
-import {Text, View} from 'react-native';
+import {ScrollView, Text, View} from 'react-native';
 import {SlideUpModal} from './SlideUpModal';
 import {useSetHeader} from '../../hooks';
 import {AddBankModalProps} from '../../navigation';
+import {AddBankForm} from '../forms';
+import {STYLES} from '../../Styles';
 
 export const AddBankModal = ({navigation}: AddBankModalProps) => {
   const goBack = () => {
@@ -32,7 +34,9 @@ export const AddBankModal = ({navigation}: AddBankModalProps) => {
 
   return (
     <SlideUpModal color="light">
-      <Text>Add Bank Form</Text>
+      <ScrollView style={[STYLES.ph30]}>
+        <AddBankForm goBack={goBack} />
+      </ScrollView>
     </SlideUpModal>
   );
 };
