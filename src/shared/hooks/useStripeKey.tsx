@@ -1,11 +1,10 @@
 import {useEffect, useState} from 'react';
 import {useSocket} from '../../providers';
-import {initStripe} from '@stripe/stripe-react-native';
 
 export const useStripeKey = () => {
   const {socket} = useSocket();
 
-  // const [stripeKey, setStripeKey] = useState('');
+  const [stripeKey, setStripeKey] = useState('');
 
   const [ran, setRan] = useState(false);
 
@@ -24,10 +23,10 @@ export const useStripeKey = () => {
     if (!socket) return;
 
     socket.on('keys:stripe:success', key => {
-      init(key);
+      setStripeKey(key);
     });
 
-    socket.on('', () => {});
+    // socket.on('', () => {});
   }, [socket]);
 
   const getStripeKey = () => {
@@ -35,16 +34,9 @@ export const useStripeKey = () => {
     socket.emit('keys:stripe');
   };
 
-  const init = (key: string) => {
-    (async () => {
-      await initStripe({
-        publishableKey: key,
-        merchantIdentifier: 'org.reactjs.native.example.pkp-mobile',
-      });
-      console.log('Stripe Initialized');
-      console.log();
-    })();
-  };
+  // const init = (key: string) => {
 
-  // return stripeKey;
+  // };
+
+  return stripeKey;
 };

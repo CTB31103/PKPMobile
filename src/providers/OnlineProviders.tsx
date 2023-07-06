@@ -6,7 +6,7 @@ import {StripeProvider} from '@stripe/stripe-react-native';
 // import {SafeAreaView} from 'react-native-safe-area-context';
 import {COLORS, STYLES} from '../Styles';
 import {SafeAreaView, StatusBar} from 'react-native';
-import {useStripeKey} from '../hooks';
+import {useStripeFuncs, useStripeKey} from '../hooks';
 import {useAppProvider} from './AppProvider';
 
 type OnlineProvidersProps = {
@@ -16,7 +16,8 @@ type OnlineProvidersProps = {
 export const OnlineProviders = ({children}: OnlineProvidersProps) => {
   const {safeAreaBottomColor, safeAreaTopColor, barColor} = useAppProvider();
 
-  useStripeKey();
+  const key = useStripeKey();
+  useStripeFuncs(key);
 
   return (
     <UserProvider>

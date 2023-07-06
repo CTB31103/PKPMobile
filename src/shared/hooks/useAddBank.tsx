@@ -1,9 +1,10 @@
-import {useStripe} from '@stripe/stripe-react-native';
+import {useEffect, useState} from 'react';
+
 import {useSocket, useUser} from '../../providers';
 import {useMustBeUserKind} from './useMustUserKind';
-import {useEffect, useState} from 'react';
 import {useAddress} from './useAddress';
 import {isEmpty} from '../utils';
+import {useStripeFuncs} from '../../hooks';
 
 const initialError = {
   name: false,
@@ -25,7 +26,8 @@ export const useAddBank = () => {
   const {setUser, user} = useUser();
   const {member, isMember} = useMustBeUserKind({});
 
-  const {createToken} = useStripe();
+  // const {createToken} = useStripe();
+  const {createBankToken} = useStripeFuncs();
 
   const [accountNumber, setAccountNumber] = useState('');
   const [routingNumber, setRoutingNumber] = useState('');
@@ -57,36 +59,36 @@ export const useAddBank = () => {
     });
   }, []);
 
-  const createBankToken = async () => {
-    const {error, token} = await createToken({
-      accountNumber,
-      routingNumber,
-      type: 'BankAccount',
-      currency,
-      country,
-      accountHolderName: name,
-      accountHolderType: type,
-    });
+  // const createBankToken = async () => {
+  //   const {error, token} = await createToken({
+  //     accountNumber,
+  //     routingNumber,
+  //     type: 'BankAccount',
+  //     currency,
+  //     country,
+  //     accountHolderName: name,
+  //     accountHolderType: type,
+  //   });
 
-    if (error) {
-      console.log('Create Token Error: ' + error.message);
-      console.log();
-      setError(prev => ({...prev, token: error.message}));
-      return failState();
-    }
+  //   if (error) {
+  //     console.log('Create Token Error: ' + error.message);
+  //     console.log();
+  //     setError(prev => ({...prev, token: error.message}));
+  //     return failState();
+  //   }
 
-    if (!token) {
-      console.log('Token DNE');
-      console.log();
-      setError(prev => ({
-        ...prev,
-        token: 'Could not proccess at this moment, please try again later',
-      }));
-      return failState();
-    }
+  //   if (!token) {
+  //     console.log('Token DNE');
+  //     console.log();
+  //     setError(prev => ({
+  //       ...prev,
+  //       token: 'Could not proccess at this moment, please try again later',
+  //     }));
+  //     return failState();
+  //   }
 
-    return token.id;
-  };
+  //   return token.id;
+  // };
 
   const submit = () => {
     clear();
@@ -101,7 +103,14 @@ export const useAddBank = () => {
     if (!socket) return failState();
 
     (async () => {
-      const bankToken = await createBankToken();
+      const bankToken = await createBankToken({
+        accountNumber,
+        routingNumber,
+        currency,
+        country,
+        name,
+        type,
+      });
 
       if (!bankToken) return failState();
 

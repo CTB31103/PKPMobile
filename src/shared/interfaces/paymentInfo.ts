@@ -25,6 +25,24 @@ export interface ICardInfo extends IPaymentInfo {
   expiryYear: number;
 }
 
+export interface ICardDetails {
+  last4: string;
+  expiryMonth: number;
+  expiryYear: number;
+  brand: ICardBrand;
+  complete: boolean;
+}
+
+export type ICardBrand =
+  | 'AmericanExpress'
+  | 'DinersClub'
+  | 'Discover'
+  | 'JCB'
+  | 'MasterCard'
+  | 'UnionPay'
+  | 'Visa'
+  | 'Unknown';
+
 export interface IBankAccount extends IPaymentInfo {
   routingNumber: string;
   status: string;

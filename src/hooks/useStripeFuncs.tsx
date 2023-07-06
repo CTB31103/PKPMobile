@@ -2,12 +2,14 @@ import {
   BillingDetails,
   CreateTokenError,
   StripeError,
+  initStripe,
   useConfirmSetupIntent,
   useStripe,
 } from '@stripe/stripe-react-native';
 // import {BankAcccountHolderType} from '@stripe/stripe-react-native/lib/typescript/src/types/Token';
 // import { stringify } from '../utils';
 import {IAddress} from '../interfaces';
+import {useEffect} from 'react';
 
 export type CreateBankTokenParams = {
   accountNumber: string;
@@ -33,9 +35,22 @@ export type AddCardParamsErrorCallBack = (
   setupError: string | undefined,
 ) => void;
 
-export const useStripeFuncs = () => {
+export const useStripeFuncs = (key?: string) => {
   const {createToken, createPaymentMethod} = useStripe();
   const {confirmSetupIntent} = useConfirmSetupIntent();
+
+  useEffect(() => {
+    if (!key) return;
+
+    (async () => {
+      await initStripe({
+        publishableKey: key,
+        merchantIdentifier: 'org.reactjs.native.example.pkp-mobile',
+      });
+      console.log('Stripe Initialized');
+      console.log();
+    })();
+  }, [key]);
 
   const createBankToken = async (
     {
@@ -89,7 +104,7 @@ export const useStripeFuncs = () => {
         paymentMethodType: 'Card',
         paymentMethodData: {
           billingDetails,
-          country: address.country,
+          // country: address.country,
         },
       },
       {
@@ -121,7 +136,6 @@ export const useStripeFuncs = () => {
         paymentMethodData: {
           billingDetails,
           paymentMethodId: paymentMethod.id,
-          country: address.country,
         },
       },
       {

@@ -1,14 +1,15 @@
 import {useEffect, useState} from 'react';
 import {useSocket, useUser} from '../../providers';
-import {
-  BillingDetails,
-  useConfirmSetupIntent,
-  useStripe,
-  CardFieldInput,
-} from '@stripe/stripe-react-native';
+// import {
+//   BillingDetails,
+//   useConfirmSetupIntent,
+//   useStripe,
+//   CardFieldInput,
+// } from '@stripe/stripe-react-native';
 import {isEmpty, stringify} from '../utils';
-import {IAddress, IMember, UserKind} from '../interfaces';
+import {IAddress, ICardDetails, IMember, UserKind} from '../interfaces';
 import {useAddress} from './useAddress';
+import {useStripeFuncs} from '../../hooks';
 
 const initialError = {
   clientSecret: false,
@@ -37,8 +38,10 @@ export const useAddCard = () => {
   const isMember = user?.userKind === UserKind.Member;
   const member = user as IMember;
 
-  const {createPaymentMethod} = useStripe();
-  const {confirmSetupIntent} = useConfirmSetupIntent();
+  const {addCard} = useStripeFuncs();
+
+  // const {createPaymentMethod} = useStripe();
+  // const {confirmSetupIntent} = useConfirmSetupIntent();
 
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -50,9 +53,7 @@ export const useAddCard = () => {
   const [addressFill, setAddressFill] = useState<'Main' | 'Billing' | 'New'>(
     'New',
   );
-  const [cardDetails, setCardDetails] = useState<CardFieldInput.Details | null>(
-    null,
-  );
+  const [cardDetails, setCardDetails] = useState<ICardDetails | null>(null);
   const addressProps = useAddress();
   const [error, setError] = useState(initialError);
 
@@ -113,82 +114,102 @@ export const useAddCard = () => {
 
     let choosenAddress: IAddress = chooseAddressFromFill();
 
-    let billingDetails: BillingDetails = {
-      email: user.email,
-      name,
-      phone: isMember ? member.phone : undefined,
-      address: {
-        country: choosenAddress.country,
-        city: choosenAddress.city,
-        state: choosenAddress.state,
-        line1: choosenAddress.street,
-        postalCode: choosenAddress.zip,
-      },
-    };
+    // let billingDetails: BillingDetails = {
+    //   email: user.email,
+    //   name,
+    //   phone: isMember ? member.phone : undefined,
+    //   address: {
+    //     country: choosenAddress.country,
+    //     city: choosenAddress.city,
+    //     state: choosenAddress.state,
+    //     line1: choosenAddress.street,
+    //     postalCode: choosenAddress.zip,
+    //   },
+    // };
 
     let callBack = async () => {
-      const {error: methodError, paymentMethod} = await createPaymentMethod(
+      // const {error: methodError, paymentMethod} = await createPaymentMethod(
+      //   {
+      //     paymentMethodType: 'Card',
+      //     paymentMethodData: {
+      //       billingDetails,
+      //     },
+      //   },
+      //   {
+      //     setupFutureUsage: 'OnSession',
+      //   },
+      // );
+
+      // if (methodError) {
+      //   console.log('Create Method Error: ' + methodError.message);
+      //   console.log(stringify(methodError));
+      //   console.log();
+
+      //   return;
+      // }
+
+      // if (!paymentMethod) {
+      //   console.log('Create Method Error: Payment Method DNE');
+      //   // console.log(stringify(methodError));
+      //   console.log();
+      //   setError(prev => ({
+      //     ...prev,
+      //     paymentMethod: 'Something went Wrong Adding your card',
+      //   }));
+      //   setLoading(false);
+      //   return;
+      // }
+
+      // const {error: setupError, setupIntent} = await confirmSetupIntent(
+      //   clientSecret,
+      //   {
+      //     paymentMethodType: 'Card',
+      //     paymentMethodData: {
+      //       billingDetails,
+      //       paymentMethodId: paymentMethod.id,
+      //     },
+      //   },
+      //   {
+      //     setupFutureUsage: 'OnSession',
+      //   },
+      // );
+
+      // if (setupError) {
+      //   console.log('Confirm Setup Error: ' + setupError.message);
+      //   console.log(stringify(setupError));
+      //   console.log();
+
+      //   return;
+      // }
+
+      const paymentMethodId = await addCard(
         {
-          paymentMethodType: 'Card',
-          paymentMethodData: {
-            billingDetails,
-            country: choosenAddress.country,
-          },
+          address: choosenAddress,
+          clientSecret,
+          email: user.email,
+          name,
+          phone: isMember ? member.phone : undefined,
         },
-        {
-          setupFutureUsage: 'OnSession',
+        (paymentError, setupError) => {
+          if (paymentError) {
+            setError(prev => ({...prev, paymentMethod: paymentError}));
+            setLoading(false);
+            return;
+          }
+
+          if (setupError) {
+            setError(prev => ({...prev, setupIntent: setupError}));
+            setLoading(false);
+            return;
+          }
         },
       );
 
-      if (methodError) {
-        console.log('Create Method Error: ' + methodError.message);
-        console.log(stringify(methodError));
-        console.log();
-        setError(prev => ({...prev, paymentMethod: methodError.message}));
-        setLoading(false);
-        return;
-      }
+      if (!paymentMethodId) return setLoading(false);
+      // console.log(stringify(setupIntent));
+      // console.log(stringify(paymentMethod));
 
-      if (!paymentMethod) {
-        console.log('Create Method Error: Payment Method DNE');
-        // console.log(stringify(methodError));
-        console.log();
-        setError(prev => ({
-          ...prev,
-          paymentMethod: 'Something went Wrong Adding your card',
-        }));
-        setLoading(false);
-        return;
-      }
-
-      const {error: setupError, setupIntent} = await confirmSetupIntent(
-        clientSecret,
-        {
-          paymentMethodType: 'Card',
-          paymentMethodData: {
-            billingDetails,
-            paymentMethodId: paymentMethod.id,
-            country: choosenAddress.country,
-          },
-        },
-        {
-          setupFutureUsage: 'OnSession',
-        },
-      );
-
-      if (setupError) {
-        console.log('Confirm Setup Error: ' + setupError.message);
-        console.log(stringify(setupError));
-        console.log();
-        setError(prev => ({...prev, setupIntent: setupError.message}));
-        setLoading(false);
-        return;
-      }
-
-      console.log(stringify(setupIntent));
-      console.log(stringify(paymentMethod));
-
-      addCardToUser(paymentMethod.id);
+      addCardToUser(paymentMethodId);
       // setLoading(false);
     };
 
