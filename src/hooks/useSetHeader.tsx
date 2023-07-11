@@ -12,7 +12,6 @@ export const useSetHeader = (
   const {setHeader} = useHeader();
 
   const headerSetup = useCallback(() => {
-    // console.log('Screen Focused');
     if (!timeout) setHeader(options);
 
     let clearFn = setTimeout(() => {
@@ -20,7 +19,6 @@ export const useSetHeader = (
     }, timeout);
 
     return () => {
-      // console.log('Screen Unfocus');
       if (!timeout) clearTimeout(clearFn);
     };
   }, dependencies ?? []);

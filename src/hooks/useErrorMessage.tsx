@@ -36,6 +36,5 @@ export function useErrorMessage<T>({
 
       return;
     }
-    console.log();
   };
 }

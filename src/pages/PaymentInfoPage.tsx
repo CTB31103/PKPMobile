@@ -20,18 +20,23 @@ import {
 } from '../components';
 import {ScrollView} from 'react-native-gesture-handler';
 import {TitleHeader} from '../components/separators';
+import {useDefaultPaymentMethod} from '../shared/hooks/useDefaultPaymentMethod';
 
 export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   const {member, customer, user, isMember} = useMustBeUserKind({});
   const {successMessage} = useToast();
 
-  const {removePaymentMethod, error, success, loading} =
-    useRemovePaymentMethod();
+  const removeHook = useRemovePaymentMethod();
+  const defaultHook = useDefaultPaymentMethod();
 
   let cards = customer.cards
     .sort((a, b) => (b.defaultMethod ? 1 : -1))
     .filter(val => !val.disabled);
-  let banks = isMember ? member.bankAccounts.filter(val => !val.disabled) : [];
+  let banks = isMember
+    ? member.bankAccounts
+        .sort((a, b) => (b.defaultMethod ? 1 : -1))
+        .filter(val => !val.disabled)
+    : [];
 
   useSetHeader(
     {
@@ -57,16 +62,15 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   );
 
   useErrorMessage({
-    error,
+    error: removeHook.error,
     generateMessage: key => {
       if (key === 'user') return 'Must be Logged In';
       if (key === 'socket') return 'Connection Error... Please try again later';
       return '';
     },
   });
-
   const removeSuccessMessage = () => {
-    if (!success) return;
+    if (!removeHook.success) return;
     successMessage({
       title: 'Success',
       subTitle: 'Method Removed',
@@ -80,8 +84,32 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
       },
     });
   };
+  useSuccess(removeHook.success, removeSuccessMessage);
 
-  useSuccess(success, removeSuccessMessage);
+  useErrorMessage({
+    error: defaultHook.error,
+    generateMessage: key => {
+      if (key === 'user') return 'Must be Logged In';
+      if (key === 'socket') return 'Connection Error... Please try again later';
+      return '';
+    },
+  });
+  const defaultSuccessMessage = () => {
+    if (!removeHook.success) return;
+    successMessage({
+      title: 'Success',
+      subTitle: 'Method Set as Default',
+      props: {
+        icon: {
+          name: 'save',
+          hidden: false,
+          inactiveColor: 'white',
+          activeColor: 'white',
+        },
+      },
+    });
+  };
+  useSuccess(defaultHook.success, defaultSuccessMessage);
 
   const toAddCard = () => {
     navigation.navigate('AddCardModal');
@@ -94,10 +122,10 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   return (
     <ScrollView style={[STYLES.page]}>
       <CardList
-        loading={loading}
-        onCardPress={id => {
-          removePaymentMethod(id, PaymentKind.Card);
-        }}
+        loading={defaultHook.loading}
+        onCardPress={id => defaultHook.setAsDefault(id, PaymentKind.Card)}
+        trashLoad={removeHook.loading}
+        trashPress={id => removeHook.removePaymentMethod(id, PaymentKind.Card)}
         horizontal
         cards={cards}
         toAddCard={toAddCard}
@@ -108,10 +136,14 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
           <AddBankInfo onPress={toAddBank} />
           {banks.map(bank => (
             <BankInfo
-              loading={loading}
-              onPress={() => {
-                removePaymentMethod(bank.paymentId, PaymentKind.Card);
-              }}
+              trashLoad={removeHook.loading}
+              trashPress={() =>
+                removeHook.removePaymentMethod(bank.paymentId, PaymentKind.Bank)
+              }
+              loading={defaultHook.loading}
+              onPress={() =>
+                defaultHook.setAsDefault(bank.paymentId, PaymentKind.Bank)
+              }
               bank={bank}
               key={bank.paymentId}
             />

@@ -3,6 +3,7 @@ import {Animated, Pressable, Text, View, ViewStyle} from 'react-native';
 import {STYLES, ScreenHeight, ScreenWidth} from '../../Styles';
 import {colorFormatter, stringify} from '../../utils';
 import {useDims} from '../../hooks';
+import {Default} from './Default';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -145,19 +146,7 @@ export const CardInfoCard = ({
                 }
               : null,
           ]}>
-          {isDefault ? (
-            <View style={[STYLES.center, {marginBottom: 10}]}>
-              <View
-                style={[
-                  STYLES.rad15,
-                  STYLES.bgPrimary,
-                  STYLES.ph15,
-                  STYLES.pv5,
-                ]}>
-                <Text style={[STYLES.fs1, STYLES.colorWhite]}>Default</Text>
-              </View>
-            </View>
-          ) : null}
+          {isDefault ? <Default /> : null}
           <View
             style={[
               STYLES.bgWhite,

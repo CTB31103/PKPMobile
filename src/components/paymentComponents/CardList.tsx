@@ -12,6 +12,8 @@ type CardListProps = {
   loading?: string | null;
   toAddCard?: () => void;
   onCardPress: (paymentId: string) => void;
+  trashPress?: (paymentId: string) => void;
+  trashLoad?: string | null;
 };
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
@@ -22,6 +24,8 @@ export const CardList = ({
   onCardPress,
   horizontal,
   loading,
+  trashPress,
+  trashLoad,
 }: CardListProps) => {
   const {dims, onLayout} = useDims();
   const y = new Animated.Value(0);
@@ -82,6 +86,10 @@ export const CardList = ({
               />
             ) : (
               <CardInfo
+                trashPress={() =>
+                  trashPress ? trashPress((card as ICardInfo).paymentId) : {}
+                }
+                trashLoad={trashLoad}
                 loading={loading}
                 containerHeight={dims.height}
                 index={index}
