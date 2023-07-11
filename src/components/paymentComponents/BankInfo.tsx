@@ -1,16 +1,17 @@
 import {Pressable, Text, View} from 'react-native';
 import {STYLES, ScreenHeight} from '../../Styles';
-import {MyIcon, TapIcon} from '../Icons';
+import {Loading, MyIcon, TapIcon} from '../Icons';
 import {IBankAccount} from '../../interfaces';
 
 type BankInfoProps = {
   onPress?: () => void;
+  loading?: string | null;
   bank: IBankAccount;
 };
 
 export const BankInfoHeight = ScreenHeight * 0.1;
 
-export const BankInfo = ({onPress, bank}: BankInfoProps) => {
+export const BankInfo = ({onPress, loading, bank}: BankInfoProps) => {
   return (
     <Pressable
       onPress={onPress}
@@ -48,11 +49,15 @@ export const BankInfo = ({onPress, bank}: BankInfoProps) => {
           </Text>
         </View>
         <View>
-          <TapIcon
-            name="trash"
-            onPress={() => {}}
-            color={{active: 'teritiary', inactive: 'secondary'}}
-          />
+          {loading && loading === bank?.paymentId ? (
+            <Loading color="secondary" />
+          ) : (
+            <TapIcon
+              name="trash"
+              onPress={() => {}}
+              color={{active: 'teritiary', inactive: 'secondary'}}
+            />
+          )}
         </View>
       </View>
     </Pressable>

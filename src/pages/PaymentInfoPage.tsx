@@ -1,9 +1,16 @@
 import {Text, View} from 'react-native';
 import {STYLES, ScreenWidth} from '../Styles';
-import {useMustBeUserKind, useSetHeader} from '../hooks';
+import {
+  useErrorMessage,
+  useMustBeUserKind,
+  useRemovePaymentMethod,
+  useSetHeader,
+  useSuccess,
+  useToast,
+} from '../hooks';
 import {PaymentInfoProps} from '../navigation';
 import {useUser} from '../providers';
-import {UserKind} from '../interfaces';
+import {PaymentKind, UserKind} from '../interfaces';
 import {
   AddBankInfo,
   AddCardInfo,
@@ -16,9 +23,15 @@ import {TitleHeader} from '../components/separators';
 
 export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   const {member, customer, user, isMember} = useMustBeUserKind({});
+  const {successMessage} = useToast();
 
-  let cards = customer.cards.sort((a, b) => (b.defaultMethod ? 1 : -1));
-  let banks = isMember ? member.bankAccounts : [];
+  const {removePaymentMethod, error, success, loading} =
+    useRemovePaymentMethod();
+
+  let cards = customer.cards
+    .sort((a, b) => (b.defaultMethod ? 1 : -1))
+    .filter(val => !val.disabled);
+  let banks = isMember ? member.bankAccounts.filter(val => !val.disabled) : [];
 
   useSetHeader(
     {
@@ -43,6 +56,33 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
     [],
   );
 
+  useErrorMessage({
+    error,
+    generateMessage: key => {
+      if (key === 'user') return 'Must be Logged In';
+      if (key === 'socket') return 'Connection Error... Please try again later';
+      return '';
+    },
+  });
+
+  const removeSuccessMessage = () => {
+    if (!success) return;
+    successMessage({
+      title: 'Success',
+      subTitle: 'Method Removed',
+      props: {
+        icon: {
+          name: 'trash',
+          hidden: false,
+          inactiveColor: 'teritiary',
+          activeColor: 'teritiary',
+        },
+      },
+    });
+  };
+
+  useSuccess(success, removeSuccessMessage);
+
   const toAddCard = () => {
     navigation.navigate('AddCardModal');
   };
@@ -54,21 +94,31 @@ export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
   return (
     <ScrollView style={[STYLES.page]}>
       <CardList
+        loading={loading}
         onCardPress={id => {
-          console.log(id);
-          console.log();
+          removePaymentMethod(id, PaymentKind.Card);
         }}
         horizontal
         cards={cards}
         toAddCard={toAddCard}
       />
-      <View style={[STYLES.ph30]}>
-        <TitleHeader title="Payout Info" />
-        <AddBankInfo onPress={toAddBank} />
-        {banks.map(bank => (
-          <BankInfo bank={bank} key={bank.paymentId} />
-        ))}
-      </View>
+      {isMember ? (
+        <View style={[STYLES.ph30]}>
+          <TitleHeader title="Payout Info" />
+          <AddBankInfo onPress={toAddBank} />
+          {banks.map(bank => (
+            <BankInfo
+              loading={loading}
+              onPress={() => {
+                removePaymentMethod(bank.paymentId, PaymentKind.Card);
+              }}
+              bank={bank}
+              key={bank.paymentId}
+            />
+          ))}
+          <View style={{height: 150}} />
+        </View>
+      ) : null}
     </ScrollView>
   );
 };

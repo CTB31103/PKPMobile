@@ -1,14 +1,15 @@
 import {Animated, Text, View} from 'react-native';
 import {STYLES, ScreenHeight, ScreenWidth} from '../../Styles';
 import {CardInfoCard} from './CardInfoCard';
-import {TapIcon} from '../Icons';
-import {colorFormatter} from '../../utils';
+import {Loading, TapIcon} from '../Icons';
+import {capitalizeWords, colorFormatter} from '../../utils';
 import {ICardInfo} from '../../interfaces';
 
 type CardInfoProps = {
   type?: 'light' | 'blue';
   cardInfo?: ICardInfo;
   onPress?: () => void;
+  loading?: string | null;
   y?: Animated.Value;
   x?: Animated.Value;
   index: number;
@@ -23,6 +24,7 @@ export const CardInfo = ({
   index,
   onPress,
   containerHeight,
+  loading,
 }: CardInfoProps) => {
   const isLight = type === 'light';
 
@@ -58,18 +60,24 @@ export const CardInfo = ({
               STYLES.bold,
               STYLES.fs3,
             ]}>
-            {cardInfo?.brand ?? 'Card Type'}
+            {cardInfo?.brand
+              ? capitalizeWords(cardInfo.brand.toLowerCase())
+              : 'Card Type'}
           </Text>
           <View style={[STYLES.center]}>
-            <TapIcon
-              name="trash"
-              size={STYLES.fs3.fontSize}
-              onPress={() => {}}
-              color={{
-                active: 'teritiary',
-                inactive: isLight ? 'secondary' : 'white',
-              }}
-            />
+            {loading && loading === cardInfo?.paymentId ? (
+              <Loading color="secondary" />
+            ) : (
+              <TapIcon
+                name="trash"
+                size={STYLES.fs3.fontSize}
+                onPress={() => {}}
+                color={{
+                  active: 'teritiary',
+                  inactive: isLight ? 'secondary' : 'white',
+                }}
+              />
+            )}
           </View>
         </View>
         <View style={[STYLES.flexCol]}>

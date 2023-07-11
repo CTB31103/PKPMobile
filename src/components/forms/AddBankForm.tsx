@@ -58,8 +58,8 @@ export const AddBankForm = ({goBack}: AddBankFormProps) => {
   const onSuccess = useRunAfter(goBack, () =>
     successMessage({
       title: 'Success',
-      subTitle: 'Card Saved to Profile',
-      props: {icon: {name: 'card', hidden: false}},
+      subTitle: 'Bank Saved to Profile',
+      props: {icon: {name: 'bank', hidden: false}},
     }),
   );
 

@@ -9,6 +9,7 @@ import {useDims} from '../../hooks';
 type CardListProps = {
   cards: ICardInfo[];
   horizontal?: boolean;
+  loading?: string | null;
   toAddCard?: () => void;
   onCardPress: (paymentId: string) => void;
 };
@@ -20,6 +21,7 @@ export const CardList = ({
   toAddCard,
   onCardPress,
   horizontal,
+  loading,
 }: CardListProps) => {
   const {dims, onLayout} = useDims();
   const y = new Animated.Value(0);
@@ -80,6 +82,7 @@ export const CardList = ({
               />
             ) : (
               <CardInfo
+                loading={loading}
                 containerHeight={dims.height}
                 index={index}
                 onPress={() => onCardPress((card as ICardInfo).paymentId)}
