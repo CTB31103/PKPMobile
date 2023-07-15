@@ -1,10 +1,8 @@
-import {Animated, Text, View} from 'react-native';
+import {Text, View} from 'react-native';
 import {STYLES, ScreenHeight, ScreenWidth} from '../../Styles';
 import {TouchText} from '../TouchText';
 import {Separator} from '../separators/Separator';
 import {AccountInfoModalProps} from '../../navigation';
-import {useCardAnimation} from '@react-navigation/stack';
-import {interpolate} from 'react-native-reanimated';
 import {SlideUpModal} from './SlideUpModal';
 
 export const AccountInfoModal = ({navigation}: AccountInfoModalProps) => {

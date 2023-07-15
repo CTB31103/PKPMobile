@@ -1,4 +1,4 @@
-import {Animated, ScrollView, View} from 'react-native';
+import {Animated, View} from 'react-native';
 import {AddCardInfo} from './AddCardInfo';
 import {STYLES, ScreenHeight} from '../../Styles';
 import {ICardInfo} from '../../interfaces';

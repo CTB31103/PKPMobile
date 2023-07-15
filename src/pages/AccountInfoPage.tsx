@@ -1,5 +1,4 @@
-import {ScrollView, Text, View} from 'react-native';
-
+import {ScrollView} from 'react-native';
 import {AccountInfoProps} from '../navigation';
 import {STYLES} from '../Styles';
 import {AccountInfoForm} from '../components';

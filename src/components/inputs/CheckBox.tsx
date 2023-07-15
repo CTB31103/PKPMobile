@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import React from 'react';
 import {STYLES} from '../../Styles';
-import {useOpen} from '../../hooks';
 import {colorFormatter} from '../../utils';
 
 type CheckBoxProps = {

@@ -25,8 +25,8 @@ export const STYLES = StyleSheet.create({
     height: '100%',
   },
   page: {
-    width: ScreenWidth,
-    height: ScreenHeight,
+    width: '100%',
+    height: '100%',
   },
 
   flex: {
@@ -109,6 +109,22 @@ export const STYLES = StyleSheet.create({
   hidden: {opacity: 0},
 
   border: {borderWidth: 2, borderStyle: 'solid', borderColor: COLORS.secondary},
+
+  relative: {
+    position: 'relative',
+  },
+  absolute: {
+    position: 'absolute',
+  },
+
+  top: {
+    top: 0,
+    left: 0,
+  },
+  bottom: {
+    top: 'auto',
+    left: 0,
+  },
 
   shadow1: {
     shadowColor: COLORS.secondary,

@@ -1,6 +1,5 @@
 import {useEffect} from 'react';
 import {useToast} from './useToast';
-import {stringify} from '../utils';
 
 type UseErrorMessageProps<T> = {
   error: T;

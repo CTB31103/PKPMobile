@@ -1,13 +1,5 @@
-import {
-  Pressable,
-  StyleProp,
-  StyleSheet,
-  Text,
-  View,
-  ViewStyle,
-} from 'react-native';
+import {Pressable, StyleProp, StyleSheet, Text, ViewStyle} from 'react-native';
 import React from 'react';
-
 import {BaseButtonProps} from './types';
 import {colorFormatter} from '../../utils';
 import {STYLES} from '../../Styles';

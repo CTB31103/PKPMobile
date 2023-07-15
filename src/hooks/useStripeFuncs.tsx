@@ -1,13 +1,9 @@
 import {
   BillingDetails,
-  CreateTokenError,
-  StripeError,
   initStripe,
   useConfirmSetupIntent,
   useStripe,
 } from '@stripe/stripe-react-native';
-// import {BankAcccountHolderType} from '@stripe/stripe-react-native/lib/typescript/src/types/Token';
-// import { stringify } from '../utils';
 import {IAddress} from '../interfaces';
 import {useEffect} from 'react';
 

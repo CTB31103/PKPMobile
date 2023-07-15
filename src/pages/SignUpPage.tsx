@@ -1,12 +1,12 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
-import React, {useCallback, useEffect} from 'react';
+import {ScrollView, StyleSheet} from 'react-native';
+import {FC} from 'react';
 
 import {SignUpForm} from '../components';
 import {SignUpProps} from '../navigation';
 import {useSetHeader} from '../hooks';
 import {STYLES} from '../Styles';
 
-export const SignUpPage: React.FC<SignUpProps> = ({navigation, route}) => {
+export const SignUpPage: FC<SignUpProps> = ({navigation, route}) => {
   useSetHeader({
     title: 'Sign Up',
     icon1: {
@@ -32,7 +32,7 @@ export const SignUpPage: React.FC<SignUpProps> = ({navigation, route}) => {
   };
 
   const toHome = () => {
-    navigation.navigate('Drawer', {
+    navigation.navigate('UserDrawer', {
       screen: 'Home',
     });
   };

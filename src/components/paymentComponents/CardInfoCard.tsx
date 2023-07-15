@@ -1,11 +1,9 @@
-import {ReactNode, useEffect, useState} from 'react';
-import {Animated, Pressable, Text, View, ViewStyle} from 'react-native';
+import {ReactNode} from 'react';
+import {Animated, Pressable, View} from 'react-native';
 import {STYLES, ScreenHeight, ScreenWidth} from '../../Styles';
-import {colorFormatter, stringify} from '../../utils';
+import {colorFormatter} from '../../utils';
 import {useDims} from '../../hooks';
 import {Default} from './Default';
-
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 type CardInfoCardProps = {
   children: ReactNode;

@@ -1,15 +1,13 @@
 import {DrawerContentComponentProps} from '@react-navigation/drawer';
-import {useEffect} from 'react';
-import {Pressable, Text, View} from 'react-native';
-import {stringify} from '../utils';
-import {UserPhoto} from './UserPhoto';
-import {COLORS, STYLES} from '../Styles';
-import {MyIcon} from './Icons';
-import {BorderButton} from './buttons';
-import {useUserStorage} from '../hooks';
-import {useUser} from '../providers';
+import {View} from 'react-native';
+import {UserPhoto} from '../UserPhoto';
+import {STYLES} from '../../Styles';
+import {BorderButton} from '../buttons';
+import {useUserStorage} from '../../hooks';
+import {useUser} from '../../providers';
+import {SideDrawerOption} from './SideDrawerOption';
 
-export const SideDrawer = ({
+export const UserSideDrawer = ({
   descriptors,
   navigation,
 }: DrawerContentComponentProps) => {
@@ -43,6 +41,11 @@ export const SideDrawer = ({
     navigation.closeDrawer();
   };
 
+  const toScheduledEvents = () => {
+    navigation.navigate('ScheduledEvents');
+    navigation.closeDrawer();
+  };
+
   return (
     <View
       style={[
@@ -50,7 +53,7 @@ export const SideDrawer = ({
         STYLES.flexCol,
         STYLES.center,
         STYLES.pv10,
-        STYLES.ph15,
+
         {justifyContent: 'space-between'},
       ]}>
       <View style={[STYLES.width100, STYLES.flexCol, STYLES.center]}>
@@ -59,10 +62,15 @@ export const SideDrawer = ({
             <UserPhoto size={2} />
             <SideDrawerOption text="Account Info" onPress={toAccountInfo} />
             <SideDrawerOption text="Payment Info" onPress={toPaymentInfo} />
+            <SideDrawerOption
+              text="Scheduled Events"
+              onPress={toScheduledEvents}
+            />
           </>
         ) : null}
       </View>
-      <View style={[STYLES.width100, STYLES.flexCol, STYLES.center]}>
+      <View
+        style={[STYLES.width100, STYLES.ph15, STYLES.flexCol, STYLES.center]}>
         {user ? (
           <>
             <BorderButton
@@ -105,58 +113,5 @@ export const SideDrawer = ({
         )}
       </View>
     </View>
-  );
-};
-
-type SideDrawerOptionProps = {
-  text: string;
-  onPress?: () => void;
-};
-
-const SideDrawerOption = ({text, onPress}: SideDrawerOptionProps) => {
-  return (
-    <Pressable
-      style={({pressed}) => [
-        STYLES.width100,
-        STYLES.border,
-
-        STYLES.pv10,
-        {
-          marginTop: 15,
-          borderTopWidth: 0,
-          borderLeftWidth: 0,
-          borderRightWidth: 0,
-
-          borderColor: pressed ? COLORS.primary : undefined,
-        },
-      ]}
-      onPress={onPress}
-      children={({pressed}) => (
-        <View
-          style={[
-            STYLES.width100,
-            STYLES.center,
-            STYLES.flexRow,
-            {
-              justifyContent: 'space-between',
-            },
-          ]}>
-          <Text
-            style={[
-              STYLES.fs2,
-              pressed ? STYLES.colorPrimary : STYLES.colorSecondary,
-              STYLES.bold,
-            ]}>
-            {text}
-          </Text>
-          <View>
-            <MyIcon
-              name="right"
-              color={pressed ? COLORS.primary : COLORS.secondary}
-            />
-          </View>
-        </View>
-      )}
-    />
   );
 };

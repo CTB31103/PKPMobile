@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {IAddress} from '../interfaces';
 
 export type UseAddressValue = IAddress & {

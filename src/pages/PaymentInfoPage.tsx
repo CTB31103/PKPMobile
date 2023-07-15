@@ -1,5 +1,5 @@
-import {Text, View} from 'react-native';
-import {STYLES, ScreenWidth} from '../Styles';
+import {View} from 'react-native';
+import {STYLES} from '../Styles';
 import {
   useErrorMessage,
   useMustBeUserKind,
@@ -7,23 +7,16 @@ import {
   useSetHeader,
   useSuccess,
   useToast,
+  useDefaultPaymentMethod,
 } from '../hooks';
 import {PaymentInfoProps} from '../navigation';
-import {useUser} from '../providers';
-import {PaymentKind, UserKind} from '../interfaces';
-import {
-  AddBankInfo,
-  AddCardInfo,
-  BankInfo,
-  CardInfo,
-  CardList,
-} from '../components';
+import {PaymentKind} from '../interfaces';
+import {AddBankInfo, BankInfo, CardList} from '../components';
 import {ScrollView} from 'react-native-gesture-handler';
 import {TitleHeader} from '../components/separators';
-import {useDefaultPaymentMethod} from '../shared/hooks/useDefaultPaymentMethod';
 
 export const PaymentInfoPage = ({navigation}: PaymentInfoProps) => {
-  const {member, customer, user, isMember} = useMustBeUserKind({});
+  const {member, customer, isMember} = useMustBeUserKind({});
   const {successMessage} = useToast();
 
   const removeHook = useRemovePaymentMethod();

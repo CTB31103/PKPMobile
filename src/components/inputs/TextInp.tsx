@@ -6,13 +6,15 @@ import {
   ViewStyle,
   TextStyle,
 } from 'react-native';
-import React from 'react';
+import {useRef} from 'react';
 import {BaseTextInputProps} from './types';
-import {STYLES} from '../../Styles';
+import {STYLES, ScreenHeight} from '../../Styles';
 import {useOpen} from '../../hooks';
 import {colorFormatter} from '../../utils';
+import {useClickOutside} from 'react-native-click-outside';
 
 type TextInpProps = BaseTextInputProps & {
+  large?: boolean;
   secure?: boolean;
   disableCapLock?: boolean;
   styles?: {
@@ -27,13 +29,20 @@ export function TextInp({
   text,
   setText,
   placeHolder,
+  large,
   styles,
   secure,
   disableCapLock,
 }: TextInpProps) {
+  const inputRef = useRef<TextInput | null>(null);
   const {isOpen, close, open} = useOpen();
+  const clickOutRef = useClickOutside<View>(() => {
+    inputRef.current?.blur();
+    close();
+  });
+
   return (
-    <View style={[STYLES.mv10, styles?.root]}>
+    <View ref={clickOutRef} style={[STYLES.mv10, styles?.root]}>
       <Text
         style={[
           STYLES.fs1,
@@ -48,15 +57,17 @@ export function TextInp({
           STYLES.border,
           STYLES.rad10,
           STYLES.flexRow,
-          // STYLES.flex,
           {
             borderColor: isOpen ? colorFormatter('primary') : undefined,
           },
           styles?.border,
         ]}>
         <TextInput
+          ref={inputRef}
           onFocus={open}
           onBlur={close}
+          onTouchCancel={close}
+          multiline={large}
           secureTextEntry={secure}
           autoCapitalize={disableCapLock ? 'none' : undefined}
           style={[
@@ -68,6 +79,7 @@ export function TextInp({
             STYLES.ph10,
             STYLES.pv10,
             isOpen ? STYLES.colorPrimary : STYLES.colorSecondary,
+            {maxHeight: ScreenHeight / 4},
             styles?.input,
           ]}
           value={text}

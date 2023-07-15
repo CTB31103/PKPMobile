@@ -2,7 +2,6 @@ import {DrawerScreenProps} from '@react-navigation/drawer';
 import {
   CompositeScreenProps,
   NavigatorScreenParams,
-  ParamListBase,
 } from '@react-navigation/native';
 import {StackScreenProps} from '@react-navigation/stack';
 
@@ -12,14 +11,20 @@ export type RootStackList = {
   Login: undefined;
   AccountInfo: undefined;
   PaymentInfo: undefined;
-  Drawer: NavigatorScreenParams<DrawerNavList>;
+  UserDrawer: NavigatorScreenParams<UserDrawerNavList>;
   AccountInfoModal: undefined;
   AddBankModal: undefined;
   AddCardModal: undefined;
+  ScheduledEvents: undefined;
+  CreateEvent: NavigatorScreenParams<CreateEventDrawerList>;
 };
 
-export type DrawerNavList = {
+export type UserDrawerNavList = {
   Home: undefined;
+};
+
+export type CreateEventDrawerList = {
+  CreateInfo: {draftId: string} | undefined;
 };
 
 /**
@@ -70,11 +75,26 @@ export type AddBankModalProps = StackScreenProps<
   'RootStack'
 >;
 
+export type ScheduledEventsProps = StackScreenProps<
+  RootStackList,
+  'ScheduledEvents',
+  'RootStack'
+>;
+
 /**
- * Drawer Nav Types
+ * User Drawer Nav Types
  */
 
 export type HomeProps = CompositeScreenProps<
-  DrawerScreenProps<DrawerNavList, 'Home', 'Drawer'>,
+  DrawerScreenProps<UserDrawerNavList, 'Home', 'Drawer'>,
+  StackScreenProps<RootStackList>
+>;
+
+/**
+ * Create Event Drawer Nav Types
+ */
+
+export type CreateInfoProps = CompositeScreenProps<
+  DrawerScreenProps<CreateEventDrawerList, 'CreateInfo', 'CreateDrawer'>,
   StackScreenProps<RootStackList>
 >;

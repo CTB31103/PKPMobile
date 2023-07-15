@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useAddress} from './useAddress';
 import {BuisnessType, IUser} from '../interfaces';
 import {useSocket} from '../../providers/SocketProvider';

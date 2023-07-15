@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react';
-
 import {useSocket, useUser} from '../../providers';
 import {useMustBeUserKind} from './useMustUserKind';
 import {useAddress} from './useAddress';

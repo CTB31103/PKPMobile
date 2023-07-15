@@ -1,11 +1,5 @@
 import {useEffect, useState} from 'react';
 import {useSocket, useUser} from '../../providers';
-// import {
-//   BillingDetails,
-//   useConfirmSetupIntent,
-//   useStripe,
-//   CardFieldInput,
-// } from '@stripe/stripe-react-native';
 import {isEmpty, stringify} from '../utils';
 import {IAddress, ICardDetails, IMember, UserKind} from '../interfaces';
 import {useAddress} from './useAddress';

@@ -1,4 +1,4 @@
-import {ScrollView, Text, View} from 'react-native';
+import {ScrollView} from 'react-native';
 import {SlideUpModal} from './SlideUpModal';
 import {useSetHeader} from '../../hooks';
 import {AddBankModalProps} from '../../navigation';

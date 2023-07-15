@@ -1,0 +1,85 @@
+import { IJoinable } from "./joinable";
+
+export enum EventKind {
+  Draft = "Draft",
+  Posted = "Posted",
+}
+
+export enum SellingType {
+  Free = "Free",
+  Both = "Both",
+  Inapp = "Inapp",
+  Seperate = "Seperate",
+}
+
+export interface IEvent {
+  draftId: string;
+  organizerId: string;
+  eventId: string;
+
+  title: string;
+  desc: string;
+  coverImage: string;
+  images: string[];
+  tickets: string[];
+  nationalities: string[];
+
+  /**
+   * Unsure If Needed
+   */
+  appliable: boolean;
+  /**
+   *
+   */
+
+  dates: IEventDate[];
+
+  purchaseLocations: IJoinable[];
+
+  eventKind: EventKind;
+  sellingType: SellingType;
+}
+
+export interface IEventDate {
+  dateId: string;
+  dateTime: number;
+  endDateTime: number;
+  format: string;
+  startTime: string;
+  endTime: string;
+
+  ticketScanners: IJoinable[];
+  venues: IJoinable[];
+  services: IJoinable[];
+  performers: IJoinable[];
+  sponsors: IJoinable[];
+  promoters: IJoinable[];
+}
+
+export interface IPostedEvent extends IEvent {
+  doorMen: IEventDoorMan[];
+
+  openToCustomer: boolean;
+  likes: string[];
+  userViews: string[];
+
+  requestedCustomers: IJoinable[];
+}
+
+export interface IEventDoorMan {
+  userId: string;
+  first: string;
+  last: string;
+  email: string;
+
+  disableAccess: boolean;
+
+  isOnline: boolean;
+  isScanning: boolean;
+
+  scanned: string[];
+}
+
+export interface IDraft extends IEvent {
+  syncedWithEvent: boolean;
+}

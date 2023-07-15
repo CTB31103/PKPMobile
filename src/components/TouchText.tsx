@@ -1,4 +1,4 @@
-import {Pressable, StyleProp, Text, TextStyle, ViewStyle} from 'react-native';
+import {Pressable, Text, TextStyle, ViewStyle} from 'react-native';
 import {STYLES} from '../Styles';
 import {colorFormatter} from '../utils';
 

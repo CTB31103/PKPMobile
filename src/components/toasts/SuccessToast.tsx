@@ -1,8 +1,5 @@
-import {useEffect} from 'react';
 import {Text, View} from 'react-native';
 import {ToastConfigParams} from 'react-native-toast-message';
-
-import {stringify} from '../../utils';
 import {STYLES, ScreenHeight} from '../../Styles';
 import {TapIcon} from '../Icons';
 import {HeaderIconProps} from '../../providers';

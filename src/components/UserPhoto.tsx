@@ -1,4 +1,4 @@
-import {Pressable, View} from 'react-native';
+import {Pressable} from 'react-native';
 import {MyIcon} from './Icons';
 import {colorFormatter} from '../utils';
 

@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {ScrollView, StyleSheet} from 'react-native';
 import React, {useEffect} from 'react';
 import {STYLES} from '../Styles';
 import {StripeSignUpProps} from '../navigation';
@@ -31,7 +31,7 @@ export const StripeSignUpPage = ({navigation}: StripeSignUpProps) => {
   };
 
   const toProfile = () => {
-    navigation.navigate('Drawer', {
+    navigation.navigate('UserDrawer', {
       screen: 'Home',
     });
   };

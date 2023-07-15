@@ -1,13 +1,11 @@
-import {View, Text} from 'react-native';
-import React, {useCallback} from 'react';
+import {useCallback} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
-
 import {SetHeaderProps, useHeader} from '../providers';
 
 export const useSetHeader = (
   options: SetHeaderProps,
   dependencies?: any[],
-  timeout?: number,
+  timeout: number = 50,
 ) => {
   const {setHeader} = useHeader();
 

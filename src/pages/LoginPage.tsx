@@ -1,9 +1,7 @@
-import {StyleSheet, Text, View, ScrollView} from 'react-native';
-import React, {useCallback, useEffect} from 'react';
+import {StyleSheet, View} from 'react-native';
 import {STYLES} from '../Styles';
 import {LoginForm} from '../components';
 import {LoginProps} from '../navigation';
-
 import {useSetHeader} from '../hooks';
 
 export function LoginPage({navigation, route}: LoginProps) {
@@ -28,7 +26,7 @@ export function LoginPage({navigation, route}: LoginProps) {
   });
 
   const toProfile = () => {
-    navigation.navigate('Drawer', {
+    navigation.navigate('UserDrawer', {
       screen: 'Home',
     });
   };

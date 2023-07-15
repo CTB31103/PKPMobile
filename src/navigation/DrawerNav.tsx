@@ -1,9 +1,9 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {AccountInfoPage, HomePage, PaymentInfoPage} from '../pages';
-import {DrawerNavList} from './types';
-import {SideDrawer} from '../components';
+import {HomePage} from '../pages';
+import {UserDrawerNavList} from './types';
+import {UserSideDrawer} from '../components';
 
-const Drawer = createDrawerNavigator<DrawerNavList>();
+const Drawer = createDrawerNavigator<UserDrawerNavList>();
 const {Navigator, Screen} = Drawer;
 
 export const DrawerNav = () => {
@@ -11,7 +11,7 @@ export const DrawerNav = () => {
     <Navigator
       id="Drawer"
       initialRouteName="Home"
-      drawerContent={props => <SideDrawer {...props} />}
+      drawerContent={props => <UserSideDrawer {...props} />}
       screenOptions={{
         headerShown: false,
         unmountOnBlur: true,

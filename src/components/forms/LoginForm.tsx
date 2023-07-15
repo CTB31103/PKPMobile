@@ -1,6 +1,4 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
-
 import {TextInp} from '../inputs';
 import {BorderButton} from '../buttons';
 import {
@@ -8,9 +6,7 @@ import {
   useErrorMessage,
   useLogin,
   useSuccess,
-  useUserStorage,
 } from '../../hooks';
-import {LoginError} from '../errors';
 import {STYLES, ScreenHeight} from '../../Styles';
 import {useToast} from '../../hooks';
 import {useUser} from '../../providers';

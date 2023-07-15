@@ -1,4 +1,4 @@
-import {StyleProp, StyleSheet, Text, View, ViewStyle} from 'react-native';
+import {StyleProp, ViewStyle} from 'react-native';
 import React from 'react';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import MatCommIcon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -7,7 +7,7 @@ import FAIcon from 'react-native-vector-icons/FontAwesome';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import IonIcon from 'react-native-vector-icons/Ionicons';
 import OctIcon from 'react-native-vector-icons/Octicons';
-import Animated, {useAnimatedStyle} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import {STYLES} from '../../Styles';
 import {colorFormatter} from '../../utils';
@@ -17,7 +17,7 @@ export type AllIconProps = {
   color: string;
 };
 
-type MyIconProps = Partial<AllIconProps> & {
+export type MyIconProps = Partial<AllIconProps> & {
   name: IconNames;
   backgroundColor?: string;
   styles?: StyleProp<ViewStyle>;

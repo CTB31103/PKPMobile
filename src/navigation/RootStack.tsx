@@ -1,25 +1,23 @@
-import {View, Text} from 'react-native';
-import React, {useEffect} from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import {RootStackList} from './types';
 import {
   LoginPage,
   SignUpPage,
-  HomePage,
   StripeSignUpPage,
   AccountInfoPage,
   PaymentInfoPage,
+  ScheduledEventsPage,
 } from '../pages';
 import {DrawerNav} from './DrawerNav';
 import Toast from 'react-native-toast-message';
 import {useAutoLogin, useToast} from '../hooks';
-import {useUser} from '../providers';
 import {
   AccountInfoModal,
   AddBankModal,
   AddCardModal,
   Header,
 } from '../components';
+import {CreateEventNavigation} from './CreateEventNavigation';
 
 const {Navigator, Screen, Group} = createStackNavigator<RootStackList>();
 
@@ -31,7 +29,7 @@ const RootStack = () => {
     <>
       <Navigator
         id="RootStack"
-        initialRouteName={'Drawer'}
+        initialRouteName={'UserDrawer'}
         screenOptions={{
           // headerShown: false,
           header: props => <Header />,
@@ -41,9 +39,11 @@ const RootStack = () => {
           <Screen name="SignUp" component={SignUpPage} />
           <Screen name="Login" component={LoginPage} />
           <Screen name="StripeSignUp" component={StripeSignUpPage} />
-          <Screen name="Drawer" component={DrawerNav} />
+          <Screen name="UserDrawer" component={DrawerNav} />
+          <Screen name="CreateEvent" component={CreateEventNavigation} />
           <Screen name="AccountInfo" component={AccountInfoPage} />
           <Screen name="PaymentInfo" component={PaymentInfoPage} />
+          <Screen name="ScheduledEvents" component={ScheduledEventsPage} />
         </Group>
         <Group
           screenOptions={{

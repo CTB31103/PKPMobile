@@ -1,15 +1,8 @@
 import {Text, View} from 'react-native';
-
-import {
-  CardField,
-  CardFieldInput,
-  CardForm,
-  CardFormView,
-} from '@stripe/stripe-react-native';
+import {CardField, CardFieldInput} from '@stripe/stripe-react-native';
 import {STYLES} from '../../Styles';
-import {colorFormatter, stringify} from '../../utils';
-import {useOpen, useStripeKey} from '../../hooks';
-import {useEffect, useState} from 'react';
+import {colorFormatter} from '../../utils';
+import {useOpen} from '../../hooks';
 
 type CardInfoInputProps = {
   setCardDetails?: (card: CardFieldInput.Details) => void;

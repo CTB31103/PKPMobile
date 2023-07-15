@@ -6,7 +6,7 @@ import React, {
   useState,
 } from 'react';
 import {IUser} from '../interfaces';
-import {useAutoLogin, useUserStorage} from '../hooks';
+import {useUserStorage} from '../hooks';
 
 type UserContextType = {
   user: IUser | null;

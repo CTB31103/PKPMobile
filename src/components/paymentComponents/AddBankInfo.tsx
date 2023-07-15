@@ -1,6 +1,6 @@
 import {Pressable, Text, View} from 'react-native';
-import {STYLES, ScreenHeight} from '../../Styles';
-import {MyIcon, TapIcon} from '../Icons';
+import {STYLES} from '../../Styles';
+import {MyIcon} from '../Icons';
 import {BankInfoHeight} from './BankInfo';
 
 type AddBankInfoProps = {

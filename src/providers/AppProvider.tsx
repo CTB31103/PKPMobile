@@ -1,4 +1,4 @@
-import {StatusBarStyle, StyleSheet, Text, View} from 'react-native';
+import {StatusBarStyle, StyleSheet} from 'react-native';
 import React, {createContext, useContext, useState} from 'react';
 import {COLORS} from '../Styles';
 import {colorFormatter} from '../utils';

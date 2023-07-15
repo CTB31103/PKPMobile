@@ -1,4 +1,4 @@
-import {Text, View} from 'react-native';
+import {View} from 'react-native';
 import {TextInp} from '../inputs';
 import {
   useAccountInfo,
@@ -14,7 +14,6 @@ import React from 'react';
 import {useUser} from '../../providers';
 import {IMember, UserKind} from '../../interfaces';
 import {Collapsable} from '../Collapsable';
-import {BorderButton} from '../buttons';
 import {stringify} from '../../utils';
 import {AccountInfoProps} from '../../navigation';
 

@@ -1,5 +1,4 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React, {useEffect} from 'react';
 import {useDrawerStatus} from '@react-navigation/drawer';
 
 import {STYLES} from '../Styles';

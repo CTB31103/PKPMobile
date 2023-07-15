@@ -1,6 +1,4 @@
-import {StyleSheet, Text, View} from 'react-native';
-import React, {useCallback, useEffect} from 'react';
-
+import {StyleSheet, View} from 'react-native';
 import {OptionInput, TextInp} from '../inputs';
 import {
   StripeSignUpErrorType,
@@ -13,10 +11,8 @@ import {BuisnessType} from '../../interfaces';
 import {capitalizeWords} from '../../utils';
 import {Collapsable} from '../Collapsable';
 import {ScreenHeight} from '../../Styles';
-import {StripeSignUpError} from '../errors';
 import {BorderButton} from '../buttons';
 import {useUser} from '../../providers';
-import {useFocusEffect} from '@react-navigation/core';
 
 type StripeSignUpFormProps = {
   toProfile: () => void;
