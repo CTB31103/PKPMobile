@@ -31,6 +31,7 @@ export const OnlineProviders = ({children}: OnlineProvidersProps) => {
               <SafeAreaView
                 style={[
                   STYLES.flex,
+                  STYLES.relative,
                   STYLES.page,
                   STYLES.pv30,
                   {

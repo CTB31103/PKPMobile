@@ -6,3 +6,4 @@ export * from './AccountInfoPage.tsx';
 export * from './PaymentInfoPage.tsx';
 export * from './ScheduledEventsPage.tsx';
 export * from './CreateInfoPage.tsx';
+export * from './CreateImagesPage.tsx';

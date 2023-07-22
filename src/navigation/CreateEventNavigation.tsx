@@ -1,22 +1,39 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {CreateInfoPage} from '../pages';
-import {CreateEventDrawerList} from './types';
+import {CreateImagesPage, CreateInfoPage} from '../pages';
+import {CreateEventDrawerList, CreateEventStackList} from './types';
 import {CreateEventDrawer} from '../components';
+import {createStackNavigator} from '@react-navigation/stack';
 
+const Stack = createStackNavigator<CreateEventStackList>();
 const Drawer = createDrawerNavigator<CreateEventDrawerList>();
-const {Navigator, Screen} = Drawer;
+const {Navigator: DNavigator, Screen: DScreen} = Drawer;
+const {Navigator: SNavigator, Screen: SScreen} = Stack;
+
+const CreateEventStackNavigation = () => {
+  return (
+    <SNavigator
+      initialRouteName="CreateInfo"
+      screenOptions={{
+        headerShown: false,
+        presentation: 'card',
+      }}>
+      <SScreen name="CreateInfo" component={CreateInfoPage} />
+      <SScreen name="CreateImages" component={CreateImagesPage} />
+    </SNavigator>
+  );
+};
 
 export const CreateEventNavigation = () => {
   return (
-    <Navigator
+    <DNavigator
       id="CreateDrawer"
-      initialRouteName="CreateInfo"
+      initialRouteName="Stack"
       drawerContent={props => <CreateEventDrawer {...props} />}
       screenOptions={{
         headerShown: false,
         unmountOnBlur: true,
       }}>
-      <Screen name="CreateInfo" component={CreateInfoPage} />
-    </Navigator>
+      <DScreen name="Stack" component={CreateEventStackNavigation} />
+    </DNavigator>
   );
 };

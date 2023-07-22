@@ -125,6 +125,12 @@ export const STYLES = StyleSheet.create({
     top: 'auto',
     left: 0,
   },
+  fill: {
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
 
   shadow1: {
     shadowColor: COLORS.secondary,

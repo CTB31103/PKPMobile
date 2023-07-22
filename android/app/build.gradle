@@ -101,6 +101,9 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+
+        // Added for react-native-image-crop-picker
+        vectorDrawables.useSupportLibrary = true
     }
 
     splits {

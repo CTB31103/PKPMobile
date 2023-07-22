@@ -24,7 +24,12 @@ export type UserDrawerNavList = {
 };
 
 export type CreateEventDrawerList = {
+  Stack: NavigatorScreenParams<CreateEventStackList>;
+};
+
+export type CreateEventStackList = {
   CreateInfo: {draftId: string} | undefined;
+  CreateImages: {draftId: string} | undefined;
 };
 
 /**
@@ -91,10 +96,21 @@ export type HomeProps = CompositeScreenProps<
 >;
 
 /**
- * Create Event Drawer Nav Types
+ * Create Event Stack Nav Types
  */
 
 export type CreateInfoProps = CompositeScreenProps<
-  DrawerScreenProps<CreateEventDrawerList, 'CreateInfo', 'CreateDrawer'>,
-  StackScreenProps<RootStackList>
+  StackScreenProps<CreateEventStackList, 'CreateInfo', 'CreateEventStack'>,
+  CompositeScreenProps<
+    DrawerScreenProps<CreateEventDrawerList, 'Stack', 'CreateDrawer'>,
+    StackScreenProps<RootStackList>
+  >
+>;
+
+export type CreateImagesProps = CompositeScreenProps<
+  StackScreenProps<CreateEventStackList, 'CreateImages', 'CreateEventStack'>,
+  CompositeScreenProps<
+    DrawerScreenProps<CreateEventDrawerList, 'Stack', 'CreateDrawer'>,
+    StackScreenProps<RootStackList>
+  >
 >;

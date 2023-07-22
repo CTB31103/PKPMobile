@@ -1,19 +1,22 @@
-import { useEvent, useSocket } from "../../providers";
-import { useEffect, useState } from "react";
+import {useEvent, useSocket} from '../../providers';
+import {useEffect, useState} from 'react';
+import {useLog} from './useLog';
 
 const initialError = {
   socket: false,
-  server: "",
+  server: '',
 };
 
-export const useGetDraft = (draftId?: string) => {
-  const { setEvent } = useEvent();
-  const { socket } = useSocket();
+export const useGetDraft = (draftId?: string, logs?: boolean) => {
+  const {event, setEvent} = useEvent();
+  const {socket} = useSocket();
 
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState(initialError);
+
+  const log = useLog(logs);
 
   useEffect(() => {
     init();
@@ -22,14 +25,14 @@ export const useGetDraft = (draftId?: string) => {
   useEffect(() => {
     if (!socket) return;
 
-    socket.on("event:get:success", (event) => {
+    socket.on('event:get:success', event => {
       setEvent(event);
       setSuccess(true);
       setLoading(false);
     });
 
-    socket.on("event:get:fail", (msg) => {
-      setError((prev) => ({ ...prev, server: msg }));
+    socket.on('event:get:fail', msg => {
+      setError(prev => ({...prev, server: msg}));
       setSuccess(false);
       setLoading(false);
     });
@@ -37,13 +40,25 @@ export const useGetDraft = (draftId?: string) => {
 
   const init = () => {
     clear();
-    if (!draftId) return;
-    if (!socket) return setError((prev) => ({ ...prev, socket: true }));
+    log(`Get Draft Called`, false);
+    if (!draftId) {
+      log(`No draft id`);
+      return;
+    }
+    if (draftId == event?.draftId) {
+      log(`Event must exist and be is the same as requested`);
+      return;
+    }
+    if (!socket) {
+      log(`No socket`);
+      return setError(prev => ({...prev, socket: true}));
+    }
 
     setLoading(true);
     setSuccess(false);
 
-    socket.emit("event:get", { draftId });
+    log(`Socket emit: event:get`);
+    socket.emit('event:get', {draftId});
   };
 
   const clear = () => {

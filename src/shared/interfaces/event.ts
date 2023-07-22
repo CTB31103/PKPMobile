@@ -1,4 +1,5 @@
 import { IJoinable } from "./joinable";
+import { MyImage } from "./myImage";
 
 export enum EventKind {
   Draft = "Draft",
@@ -20,7 +21,7 @@ export interface IEvent {
   title: string;
   desc: string;
   coverImage: string;
-  images: string[];
+  images: MyImage[];
   tickets: string[];
   nationalities: string[];
 

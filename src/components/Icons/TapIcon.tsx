@@ -19,6 +19,7 @@ type TapIconProps = {
     active: string;
     inactive: string;
   };
+  opaque?: boolean;
   disabled?: boolean;
   onPress: () => void;
 };
@@ -30,12 +31,16 @@ export function TapIcon({
   size,
   disabled,
   color,
+  opaque,
   styles,
 }: TapIconProps) {
   return (
     <Pressable
       disabled={disabled}
-      style={[STYLES.flex]}
+      style={({pressed}) => [
+        STYLES.flex,
+        pressed && opaque ? {opacity: 0.5} : undefined,
+      ]}
       onPress={onPress}
       children={({pressed}) => (
         <MyIcon

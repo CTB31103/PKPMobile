@@ -11,3 +11,5 @@ export * from './UserPhoto';
 export * from './TouchText';
 export * from './Statistic';
 export * from './modals';
+export * from './Slider';
+export * from './BottomSheet';

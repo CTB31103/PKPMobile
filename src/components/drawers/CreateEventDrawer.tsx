@@ -17,6 +17,7 @@ export const CreateEventDrawer = ({
   const route = state.routes[state.index].name;
 
   const isCreateInfo = route === 'CreateInfo';
+  const isCreateImages = route === 'CreateImages';
 
   useEffect(() => {
     // console.log(route);
@@ -27,6 +28,7 @@ export const CreateEventDrawer = ({
     navigation.navigate('ScheduledEvents');
   };
   const toCreateInfo = () => navigation.navigate('CreateInfo');
+  const toCreateImages = () => navigation.navigate('CreateImages');
 
   return (
     <View
@@ -37,12 +39,17 @@ export const CreateEventDrawer = ({
         STYLES.pv10,
         {justifyContent: 'space-between', paddingTop: 0},
       ]}>
-      <View style={[STYLES.width100, STYLES.flexCol, STYLES.center]}>
+      <View
+        style={[STYLES.width100, STYLES.ph15, STYLES.flexCol, STYLES.center]}>
         <SideDrawerOption
-          styles={{pressable: {marginTop: 0}}}
           active={isCreateInfo}
           onPress={isCreateInfo ? navigation.closeDrawer : toCreateInfo}
           text="Event Info"
+        />
+        <SideDrawerOption
+          active={isCreateImages}
+          onPress={isCreateImages ? navigation.closeDrawer : toCreateImages}
+          text="Event Images"
         />
       </View>
       <View

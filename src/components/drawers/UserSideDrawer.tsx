@@ -56,7 +56,8 @@ export const UserSideDrawer = ({
 
         {justifyContent: 'space-between'},
       ]}>
-      <View style={[STYLES.width100, STYLES.flexCol, STYLES.center]}>
+      <View
+        style={[STYLES.width100, STYLES.ph15, STYLES.flexCol, STYLES.center]}>
         {user ? (
           <>
             <UserPhoto size={2} />

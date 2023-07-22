@@ -45,6 +45,16 @@ export const CreateInfoPage = ({navigation, route}: CreateInfoProps) => {
       ? true
       : false;
 
+  const toCreateImagePage = () =>
+    navigation.navigate(
+      'CreateImages',
+      draftId
+        ? {
+            draftId,
+          }
+        : undefined,
+    );
+
   return (
     <View style={[STYLES.page, STYLES.flexCol]}>
       <View style={[{flex: 1}]}>
@@ -69,7 +79,7 @@ export const CreateInfoPage = ({navigation, route}: CreateInfoProps) => {
               },
             }}
             text="Next"
-            onPress={() => {}}
+            onPress={toCreateImagePage}
           />
         </View>
       ) : null}

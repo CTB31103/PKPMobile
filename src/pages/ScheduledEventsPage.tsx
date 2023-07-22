@@ -9,12 +9,15 @@ import {TitleHeader} from '../components/separators';
 export const ScheduledEventsPage = ({navigation}: ScheduledEventsProps) => {
   const toCreateEvent = (draftId?: string) =>
     navigation.navigate('CreateEvent', {
-      screen: 'CreateInfo',
-      params: draftId
-        ? {
-            draftId,
-          }
-        : undefined,
+      screen: 'Stack',
+      params: {
+        screen: 'CreateInfo',
+        params: draftId
+          ? {
+              draftId,
+            }
+          : undefined,
+      },
     });
   useSetHeader(
     {
