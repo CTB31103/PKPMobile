@@ -58,6 +58,8 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
     setIndex: setAllImageIndex,
     addImage,
     removeImage,
+    coverImage,
+    setCoverImage,
     loading,
   } = useCreateEventImages();
   const {
@@ -186,6 +188,13 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
     if (images[i]) setAllImageIndex(i);
   };
 
+  const onCoverPress = () => {
+    sheetClose();
+    if (coverImage === images.find((_, i) => i === allImageIndex)?.imageId)
+      return;
+    setCoverImage(allImageIndex);
+  };
+
   const onCameraPress = () => {
     let callable = () => openCamera(allImageIndex);
     if (useNewImage) {
@@ -297,6 +306,8 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
                   <ImageInput
                     loading={loading === i}
                     key={i}
+                    stars={coverImage == image.imageId}
+                    isCover={coverImage == image.imageId}
                     image={image}
                     onPress={onInputPress(i)}
                   />
@@ -346,6 +357,7 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
         open={openSheet && !useNewImage}
         setOpen={val => (val ? sheetOpen() : onClose())}>
         <View style={[STYLES.ph30, STYLES.pv30, {paddingTop: 0}]}>
+          <BorderButton text="Set As Cover Image" onPress={onCoverPress} />
           <BorderButton text="Take Photo" onPress={onCameraPress} />
           <BorderButton text="Choose Photo" onPress={onPickerPress} />
           <BorderButton text="Crop Photo" onPress={openCrop} />

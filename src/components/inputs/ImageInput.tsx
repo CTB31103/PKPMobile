@@ -7,6 +7,8 @@ import {LoadingModal} from '../modals';
 
 type ImageInputProps = {
   image?: MyImage;
+  stars?: boolean;
+  isCover?: boolean;
   disabled?: boolean;
   loading?: boolean;
   onPress?: () => void;
@@ -15,6 +17,8 @@ type ImageInputProps = {
 export const ImageInput = ({
   image,
   disabled,
+  stars,
+  isCover,
   loading,
   onPress,
 }: ImageInputProps) => {
@@ -48,6 +52,21 @@ export const ImageInput = ({
             STYLES.overFlowHide,
           ]}>
           <LoadingModal loading={loading} />
+
+          {stars ? (
+            <View
+              style={[
+                STYLES.absolute,
+                STYLES.ph5,
+                STYLES.pv5,
+                {top: 0, right: 0, zIndex: 2},
+              ]}>
+              <MyIcon
+                color={isCover ? 'primary' : 'white'}
+                name={isCover ? 'starFill' : 'star'}
+              />
+            </View>
+          ) : null}
           {pressed || image ? (
             <View
               style={[

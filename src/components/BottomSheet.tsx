@@ -1,6 +1,6 @@
 import {ReactNode, useEffect} from 'react';
 import {LayoutChangeEvent, View} from 'react-native';
-import {useDims, useInit, useLog, useTimeout} from '../hooks';
+import {useDims, useInit, useLog, useOpen, useTimeout} from '../hooks';
 import {STYLES, ScreenHeight} from '../Styles';
 import {useAppProvider} from '../providers';
 import {colorFormatter, stringify} from '../utils';
@@ -23,7 +23,6 @@ import {
 type BottomSheetProps = {
   open?: boolean;
   setOpen: (val: boolean) => void;
-  logs?: boolean;
   children: ReactNode;
 };
 
@@ -31,17 +30,13 @@ type GestureContext = {
   translateY: number;
 };
 
-export const BottomSheet = ({
-  open,
-  setOpen,
-  children,
-  logs,
-}: BottomSheetProps) => {
+export const BottomSheet = ({open, setOpen, children}: BottomSheetProps) => {
   const {setSafeAreaBottomColor} = useAppProvider();
   const {dims, onLayout} = useDims();
   const {dims: root, onLayout: onLayoutRoot} = useDims();
-  const log = useLog(logs);
   const [setTimeout, runTimeout] = useTimeout();
+  const [setOpacityTimeout, runOpacityTimeout] = useTimeout();
+  const {isOpen: visible, open: visibleOpen, close: visibleClose} = useOpen();
 
   const ROOT_HEIGHT = root.height + 0.0001;
   const HEIGHT = dims.height + 0.0001;
@@ -62,11 +57,12 @@ export const BottomSheet = ({
     };
   }, [translateY]);
 
-  // useEffect(() => {
-  // log(``);
-  // log(`Translate Y: ${translateY.value}`);
-  // log(``);
-  // }, []);
+  useInit(() => {
+    setOpacityTimeout(() => {
+      visibleOpen();
+    }, 500);
+    runOpacityTimeout();
+  });
 
   useEffect(() => {
     if (dims.height <= 0) return;
@@ -165,7 +161,7 @@ export const BottomSheet = ({
             height: HEIGHT + 60,
             borderBottomLeftRadius: 0,
             borderBottomEndRadius: 0,
-            opacity: root.height == 0 ? 0 : 1,
+            opacity: visible ? 1 : 0,
             zIndex: open ? 2 : 1,
           },
           animatedStyle,

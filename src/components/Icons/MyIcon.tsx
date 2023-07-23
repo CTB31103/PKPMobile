@@ -59,7 +59,9 @@ export type IconNames =
   | 'bell'
   | 'buisness'
   | 'bank'
-  | 'stack';
+  | 'stack'
+  | 'star'
+  | 'starFill';
 
 const AllIcons = {
   left: (props: AllIconProps) => <EntypoIcon {...props} name="chevron-left" />,
@@ -120,6 +122,8 @@ const AllIcons = {
   bell: (props: AllIconProps) => <OctIcon {...props} name="bell-fill" />,
   buisness: (props: AllIconProps) => <OctIcon {...props} name="briefcase" />,
   stack: (props: AllIconProps) => <OctIcon {...props} name="stack" />,
+  star: (props: AllIconProps) => <OctIcon {...props} name="star" />,
+  starFill: (props: AllIconProps) => <OctIcon {...props} name="star-fill" />,
 };
 
 export const MyIcon = (props: MyIconProps) => {
