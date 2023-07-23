@@ -3,42 +3,34 @@ import {STYLES} from '../../Styles';
 import {MyImage} from '../../interfaces';
 import {MyImageComponent} from '../images';
 import {MyIcon} from '../Icons';
-import {useOpen} from '../../hooks';
-import {log} from '../../utils';
+import {LoadingModal} from '../modals';
 
 type ImageInputProps = {
   image?: MyImage;
+  disabled?: boolean;
+  loading?: boolean;
   onPress?: () => void;
 };
 
-export const ImageInput = ({image, onPress}: ImageInputProps) => {
-  const {isOpen, open, close} = useOpen();
-
-  const useDashed = image && image.url.length > 0 ? true : false;
-
+export const ImageInput = ({
+  image,
+  disabled,
+  loading,
+  onPress,
+}: ImageInputProps) => {
   const myOnPress = () => {
-    open();
+    if (disabled) return;
     if (onPress) onPress();
-    close();
   };
 
-  const shouldBeSolid = (pressed: boolean) => {
-    log(`Pressed: ${pressed}`);
-
-    return pressed;
-  };
   return (
     <Pressable
       onPress={myOnPress}
-      onTouchStart={() => {
-        console.log(`Touch Start`);
-      }}
-      onTouchEnd={() => {
-        console.log(`Touch End`);
-      }}
+      disabled={disabled}
       style={({pressed}) => [
         STYLES.mh15,
         STYLES.mv15,
+        STYLES.relative,
         {
           width: 150,
           height: 150,
@@ -47,12 +39,15 @@ export const ImageInput = ({image, onPress}: ImageInputProps) => {
       children={({pressed}) => (
         <View
           style={[
+            STYLES.relative,
             STYLES.flex,
             STYLES.width100,
             STYLES.height100,
             STYLES.rad10,
             STYLES.center,
+            STYLES.overFlowHide,
           ]}>
+          <LoadingModal loading={loading} />
           {pressed || image ? (
             <View
               style={[

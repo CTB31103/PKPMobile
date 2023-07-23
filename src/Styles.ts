@@ -132,6 +132,10 @@ export const STYLES = StyleSheet.create({
     bottom: 0,
   },
 
+  overFlowHide: {
+    overflow: 'hidden',
+  },
+
   shadow1: {
     shadowColor: COLORS.secondary,
     shadowOffset: {

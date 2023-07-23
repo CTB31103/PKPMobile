@@ -5,20 +5,20 @@ import {
   PanGestureHandlerGestureEvent,
 } from 'react-native-gesture-handler';
 import Animated, {
-  AnimatableValue,
   AnimationCallback,
   runOnJS,
   useAnimatedGestureHandler,
   useAnimatedStyle,
-  useDerivedValue,
   useSharedValue,
   withDecay,
   withSpring,
 } from 'react-native-reanimated';
-import {STYLES, ScreenHeight, ScreenWidth} from '../Styles';
+import {COLORS, STYLES, ScreenHeight, ScreenWidth} from '../Styles';
 import {useDims} from '../hooks';
 import {log, stringify} from '../utils';
 import {TapIcon} from './Icons';
+import {HorizontalGradient} from './gradients';
+import {LoadingModal} from './modals';
 
 type SliderProps = {
   total: number;
@@ -26,6 +26,8 @@ type SliderProps = {
   setIndex: (val: number) => void;
   children: ReactNode | ReactNode[];
   vertical?: boolean;
+  disabled?: boolean;
+  loading?: boolean;
   arrows?: boolean;
   style?: {
     root?: StyleProp<ViewStyle>;
@@ -47,6 +49,8 @@ export const Slider = ({
   children,
   style,
   vertical = false,
+  loading,
+  disabled,
   arrows,
 }: SliderProps) => {
   const translateX = useSharedValue(0);
@@ -55,10 +59,6 @@ export const Slider = ({
   const {dims: contentDims, onLayout: onContentLayout} = useDims();
 
   const MAX_TRANS_X = -1 * ScreenWidth * (total - 1);
-
-  // const clampedX = useDerivedValue(() => {
-  //   return Math.max(Math.min(translateX.value, 0), MAX_TRANS_X);
-  // }, [contentDims.width]);
 
   const scrollTo = (val: number) => {
     if (vertical) {
@@ -112,10 +112,12 @@ export const Slider = ({
   >(
     {
       onStart: (_, context) => {
+        if (disabled) return;
         context.translateX = translateX.value;
         context.translateY = translateY.value;
       },
       onActive: (event, context) => {
+        if (disabled) return;
         let baseValue = vertical ? event.translationY : event.translationX;
         let maxValue = vertical ? ScreenHeight : MAX_TRANS_X;
         let minValue = 0;
@@ -145,6 +147,7 @@ export const Slider = ({
         }
       },
       onEnd: event => {
+        if (disabled) return;
         if (vertical) {
           translateY.value = withDecay(
             {velocity: event.velocityY},
@@ -158,7 +161,7 @@ export const Slider = ({
         }
       },
     },
-    [vertical, MAX_TRANS_X, ScreenHeight],
+    [vertical, MAX_TRANS_X, ScreenHeight, disabled],
   );
 
   const animStyle = useAnimatedStyle(() => {
@@ -199,7 +202,15 @@ export const Slider = ({
 
   return (
     <View
-      style={[STYLES.width100, STYLES.height100, STYLES.relative, style?.root]}>
+      style={[
+        STYLES.width100,
+        STYLES.overFlowHide,
+        STYLES.height100,
+        STYLES.relative,
+        style?.root,
+      ]}>
+      <LoadingModal loading={loading} />
+
       <PanGestureHandler onGestureEvent={onGesture}>
         <Animated.View
           onLayout={onContentLayout}
@@ -219,20 +230,29 @@ export const Slider = ({
         <View
           style={[
             STYLES.absolute,
-            STYLES.ph25,
             STYLES.height100,
-            STYLES.bgSecondaryOpaque,
             STYLES.center,
             {top: 0, left: 0},
             style?.left,
           ]}>
-          <TapIcon
-            opaque
-            color={{active: 'white', inactive: 'white'}}
-            name="left"
-            onPress={removeIndex}
-            size={STYLES.fs3.fontSize}
-          />
+          <HorizontalGradient
+            style={[STYLES.ph25]}
+            colors={[
+              COLORS.secondary,
+              COLORS.secondaryOpaque,
+              COLORS.secondaryOpaque.substring(
+                0,
+                COLORS.secondaryOpaque.length - 2,
+              ) + '00',
+            ]}>
+            <TapIcon
+              opaque
+              color={{active: 'white', inactive: 'white'}}
+              name="left"
+              onPress={removeIndex}
+              size={STYLES.fs3.fontSize}
+            />
+          </HorizontalGradient>
         </View>
       ) : null}
 
@@ -240,20 +260,30 @@ export const Slider = ({
         <View
           style={[
             STYLES.absolute,
-            STYLES.ph25,
             STYLES.height100,
-            STYLES.bgSecondaryOpaque,
+
             STYLES.center,
             {top: 0, right: 0},
             style?.right,
           ]}>
-          <TapIcon
-            opaque
-            color={{active: 'white', inactive: 'white'}}
-            name="right"
-            onPress={addIndex}
-            size={STYLES.fs3.fontSize}
-          />
+          <HorizontalGradient
+            style={[STYLES.ph25]}
+            colors={[
+              COLORS.secondaryOpaque.substring(
+                0,
+                COLORS.secondaryOpaque.length - 2,
+              ) + '00',
+              COLORS.secondaryOpaque,
+              COLORS.secondary,
+            ]}>
+            <TapIcon
+              opaque
+              color={{active: 'white', inactive: 'white'}}
+              name="right"
+              onPress={addIndex}
+              size={STYLES.fs3.fontSize}
+            />
+          </HorizontalGradient>
         </View>
       ) : null}
     </View>
