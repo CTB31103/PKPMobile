@@ -31,7 +31,7 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
   useSetHeader(
     {
       title: 'Create Event',
-      subTitle: 'Basic Info',
+      subTitle: 'Event Images',
       icon1: {
         name: isOpen ? 'close' : 'menue',
         hidden: false,
@@ -251,6 +251,10 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
     setPageIndex(1);
   };
 
+  const onNext = () => {
+    navigation.navigate('CreateVenues');
+  };
+
   return (
     <View style={[STYLES.page, STYLES.relative, STYLES.flexCol]}>
       <View style={[STYLES.flex, STYLES.flexRow, STYLES.relative]}>
@@ -332,13 +336,7 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
 
       <View style={[STYLES.mv15, STYLES.ph30]}>
         <BorderButton
-          onPress={
-            cropFormOpen
-              ? openAll
-              : () => {
-                  // if (image) log(`${stringify(logImage(image))}`);
-                }
-          }
+          onPress={cropFormOpen ? openAll : onNext}
           text={cropFormOpen ? 'Done' : 'Next'}
         />
       </View>

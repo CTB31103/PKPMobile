@@ -13,7 +13,7 @@ import {useOpen} from '../../hooks';
 import {colorFormatter} from '../../utils';
 import {useClickOutside} from 'react-native-click-outside';
 
-type TextInpProps = BaseTextInputProps & {
+export type TextInpProps = BaseTextInputProps & {
   large?: boolean;
   secure?: boolean;
   disableCapLock?: boolean;

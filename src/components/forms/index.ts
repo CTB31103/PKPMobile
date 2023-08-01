@@ -5,3 +5,4 @@ export * from './AddCardForm';
 export * from './AccountInfoForm';
 export * from './CreateEvent';
 export * from './AddBankForm';
+export * from './FloorPlanForm';

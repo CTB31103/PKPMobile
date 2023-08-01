@@ -7,7 +7,7 @@ import {Statistic} from '../components';
 import {TitleHeader} from '../components/separators';
 
 export const ScheduledEventsPage = ({navigation}: ScheduledEventsProps) => {
-  const toCreateEvent = (draftId?: string) =>
+  const toCreateEvent = (draftId?: string) => {
     navigation.navigate('CreateEvent', {
       screen: 'Stack',
       params: {
@@ -19,6 +19,7 @@ export const ScheduledEventsPage = ({navigation}: ScheduledEventsProps) => {
           : undefined,
       },
     });
+  };
   useSetHeader(
     {
       title: 'Scheduled Events',
@@ -36,6 +37,7 @@ export const ScheduledEventsPage = ({navigation}: ScheduledEventsProps) => {
       icon4: {
         name: 'create',
         hidden: false,
+        inactiveColor: 'secondary',
         onPress: toCreateEvent,
       },
     },

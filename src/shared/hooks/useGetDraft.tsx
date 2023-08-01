@@ -16,11 +16,11 @@ export const useGetDraft = (draftId?: string, logs?: boolean) => {
 
   const [error, setError] = useState(initialError);
 
-  const log = useLog(logs);
+  const log = useLog(logs === undefined ? false : logs);
 
   useEffect(() => {
     init();
-  }, [draftId]);
+  }, [draftId, socket]);
 
   useEffect(() => {
     if (!socket) return;
@@ -40,24 +40,20 @@ export const useGetDraft = (draftId?: string, logs?: boolean) => {
 
   const init = () => {
     clear();
-    log(`Get Draft Called`, false);
+
     if (!draftId) {
-      log(`No draft id`);
       return;
     }
     if (draftId == event?.draftId) {
-      log(`Event must exist and be is the same as requested`);
       return;
     }
     if (!socket) {
-      log(`No socket`);
       return setError(prev => ({...prev, socket: true}));
     }
 
     setLoading(true);
     setSuccess(false);
 
-    log(`Socket emit: event:get`);
     socket.emit('event:get', {draftId});
   };
 
@@ -68,7 +64,7 @@ export const useGetDraft = (draftId?: string, logs?: boolean) => {
   return {
     success,
     loading,
-
     error,
+    submit: init,
   };
 };

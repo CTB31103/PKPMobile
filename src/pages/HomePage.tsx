@@ -26,6 +26,7 @@ export const HomePage = ({navigation, route}: HomeProps) => {
       icon4: {
         name: 'calendar',
         hidden: false,
+        inactiveColor: 'secondary',
         onPress: () => {
           console.log('Calendar Icon');
         },

@@ -1,6 +1,6 @@
-import {IEventDate} from '../interfaces';
-import {useEffect, useRef, useState} from 'react';
-import {addDay, isEarlyMorning, toShortString, toTimeString} from '../utils';
+import { IEventDate, IJoinable } from "../interfaces";
+import { useEffect, useRef, useState } from "react";
+import { addDay, isEarlyMorning, toShortString, toTimeString } from "../utils";
 
 const initialError = {
   startDate: false,
@@ -73,7 +73,7 @@ export const useEventDate = ({
       }
     }
 
-    setRunSubmit(prev => prev + 1);
+    setRunSubmit((prev) => prev + 1);
     setStartDate(date);
     setEndDate(_lastDate);
   };
@@ -107,19 +107,26 @@ export const useEventDate = ({
   };
 
   const createEventDate = (): IEventDate => {
+    const joinable: IJoinable = {
+      allowApplications: false,
+      accepted: [],
+      applied: [],
+      denied: [],
+      invited: [],
+    };
     return {
-      dateId: value?.dateId ?? '',
+      dateId: value?.dateId ?? "",
       dateTime: startDate.getTime(),
       endDateTime: endDate.getTime(),
       startTime: toTimeString(startDate),
       endTime: toTimeString(endDate),
       format: toShortString(startDate),
-      performers: [],
-      promoters: [],
-      services: [],
-      sponsors: [],
-      ticketScanners: [],
-      venues: [],
+      performers: joinable,
+      promoters: joinable,
+      services: joinable,
+      sponsors: joinable,
+      ticketScanners: joinable,
+      venues: joinable,
     };
   };
 
@@ -127,12 +134,12 @@ export const useEventDate = ({
     startDate,
     setStartDate: (date: Date) => {
       setStartDate(date);
-      setRunSubmit(prev => prev + 1);
+      setRunSubmit((prev) => prev + 1);
     },
     endDate,
     setEndDate: (date: Date) => {
       setEndDate(date);
-      setRunSubmit(prev => prev + 1);
+      setRunSubmit((prev) => prev + 1);
     },
     error,
   };

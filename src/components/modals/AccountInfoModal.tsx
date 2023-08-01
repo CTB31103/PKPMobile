@@ -26,6 +26,7 @@ export const AccountInfoModal = ({navigation}: AccountInfoModalProps) => {
           STYLES.pv15,
           {
             width: ScreenWidth - 120,
+            // marginTop:
           },
         ]}>
         <Text style={[STYLES.bold, STYLES.fs3, STYLES.colorSecondary]}>
@@ -95,7 +96,6 @@ export const AccountInfoModal = ({navigation}: AccountInfoModalProps) => {
           </View>
         </View>
       </View>
-      <View style={[{height: ScreenHeight / 6}]} />
     </SlideUpModal>
   );
 };

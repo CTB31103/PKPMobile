@@ -18,6 +18,11 @@ type BorderButtonProps = BaseButtonProps & {
       background?: string;
       text?: string;
     };
+    both?: {
+      border?: string;
+      background?: string;
+      text?: string;
+    };
   };
   styles?: {
     both?: {
@@ -55,11 +60,23 @@ export function BorderButton({
         STYLES.rad10,
         {
           borderColor: pressed
-            ? colorFormatter(colors?.active?.border ?? 'primary')
-            : colorFormatter(colors?.inactive?.border ?? undefined),
+            ? colorFormatter(
+                colors?.active?.border ?? colors?.both?.border ?? 'primary',
+              )
+            : colorFormatter(
+                colors?.inactive?.border ?? colors?.both?.border ?? undefined,
+              ),
           backgroundColor: pressed
-            ? colorFormatter(colors?.active?.background ?? 'primary')
-            : colorFormatter(colors?.inactive?.background ?? undefined),
+            ? colorFormatter(
+                colors?.active?.background ??
+                  colors?.both?.background ??
+                  'primary',
+              )
+            : colorFormatter(
+                colors?.inactive?.background ??
+                  colors?.both?.background ??
+                  undefined,
+              ),
         },
         pressed ? styles?.active?.root : styles?.inactive?.root,
         styles?.both?.root,
@@ -72,8 +89,14 @@ export function BorderButton({
               pressed ? STYLES.colorWhite : STYLES.colorSecondary,
               {
                 color: pressed
-                  ? colorFormatter(colors?.active?.text ?? 'white')
-                  : colorFormatter(colors?.inactive?.text ?? 'secondary'),
+                  ? colorFormatter(
+                      colors?.active?.text ?? colors?.both?.text ?? 'white',
+                    )
+                  : colorFormatter(
+                      colors?.inactive?.text ??
+                        colors?.both?.text ??
+                        'secondary',
+                    ),
               },
               pressed ? styles?.active?.text : styles?.inactive?.text,
               styles?.both?.text,

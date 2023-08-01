@@ -7,3 +7,4 @@ export * from './AddressInputs';
 export * from './DateTimeInput';
 export * from './EventDateInput';
 export * from './ImageInput';
+export * from './NumberInput';

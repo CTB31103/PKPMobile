@@ -49,12 +49,12 @@ export interface IEventDate {
   startTime: string;
   endTime: string;
 
-  ticketScanners: IJoinable[];
-  venues: IJoinable[];
-  services: IJoinable[];
-  performers: IJoinable[];
-  sponsors: IJoinable[];
-  promoters: IJoinable[];
+  ticketScanners: IJoinable;
+  venues: IJoinable;
+  services: IJoinable;
+  performers: IJoinable;
+  sponsors: IJoinable;
+  promoters: IJoinable;
 }
 
 export interface IPostedEvent extends IEvent {

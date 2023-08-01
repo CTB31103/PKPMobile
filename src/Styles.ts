@@ -71,6 +71,7 @@ export const STYLES = StyleSheet.create({
   ph25: {paddingHorizontal: 25},
   ph30: {paddingHorizontal: 30},
 
+  fs05: {fontSize: 12.5},
   fs1: {fontSize: 15},
   fs2: {fontSize: 20},
   fs3: {fontSize: 25},

@@ -10,7 +10,7 @@ import {
 import {STYLES, ScreenHeight} from '../../Styles';
 import {UserPhoto} from '../UserPhoto';
 import {TitleHeader} from '../separators/TitleHeader';
-import React from 'react';
+import React, {useEffect} from 'react';
 import {useUser} from '../../providers';
 import {IMember, UserKind} from '../../interfaces';
 import {Collapsable} from '../Collapsable';
@@ -173,6 +173,15 @@ export const AccountInfoForm = ({navigation}: AccountInfoFormProps) => {
     if (!success) return;
     savedToast();
   });
+
+  useEffect(() => {
+    console.log(`Info Edited: ${isEdited}`);
+    console.log(`Address Edited: ${isAddressEdited}`);
+    console.log(`Billing Edited: ${isBillingEdited}`);
+    console.log(`Basic Edited: ${isBasicEdited}`);
+
+    console.log(``);
+  }, [isEdited]);
 
   return (
     <View>

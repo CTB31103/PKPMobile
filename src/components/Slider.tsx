@@ -175,7 +175,6 @@ export const Slider = ({
 
   useEffect(() => {
     if (contentDims.width === 0) return;
-    log(`${stringify(contentDims)}`);
   }, [contentDims.width]);
 
   useEffect(() => {

@@ -61,7 +61,8 @@ export type IconNames =
   | 'bank'
   | 'stack'
   | 'star'
-  | 'starFill';
+  | 'starFill'
+  | 'city';
 
 const AllIcons = {
   left: (props: AllIconProps) => <EntypoIcon {...props} name="chevron-left" />,
@@ -90,6 +91,7 @@ const AllIcons = {
   trash: (props: AllIconProps) => <MatCommIcon {...props} name="trash-can" />,
   bank: (props: AllIconProps) => <MatCommIcon {...props} name="bank" />,
   close: (props: AllIconProps) => <MatCommIcon {...props} name="close-thick" />,
+  city: (props: AllIconProps) => <MatCommIcon {...props} name="home-city" />,
   ticket: (props: AllIconProps) => (
     <MatCommIcon {...props} name="ticket-confirmation" />
   ),

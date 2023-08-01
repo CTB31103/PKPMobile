@@ -4,20 +4,21 @@ import {BorderButton} from '../buttons';
 import {DrawerContentComponentProps} from '@react-navigation/drawer';
 import {SideDrawerOption} from './SideDrawerOption';
 import {useEffect} from 'react';
-import {useEvent} from '../../providers';
+import {useEvent, useHeader} from '../../providers';
 
 export const CreateEventDrawer = ({
   descriptors,
   state,
   navigation,
 }: DrawerContentComponentProps) => {
-  // const { params } = useRoute()
   const {setEvent} = useEvent();
+  const {subTitle} = useHeader();
 
   const route = state.routes[state.index].name;
 
-  const isCreateInfo = route === 'CreateInfo';
-  const isCreateImages = route === 'CreateImages';
+  const isCreateInfo = subTitle === 'Basic Info';
+  const isCreateImages = subTitle === 'Event Images';
+  const isCreateVenues = subTitle === 'Event Venues';
 
   useEffect(() => {
     // console.log(route);
@@ -29,6 +30,7 @@ export const CreateEventDrawer = ({
   };
   const toCreateInfo = () => navigation.navigate('CreateInfo');
   const toCreateImages = () => navigation.navigate('CreateImages');
+  const toCreateEventVenues = () => navigation.navigate('CreateVenues');
 
   return (
     <View
@@ -39,8 +41,7 @@ export const CreateEventDrawer = ({
         STYLES.pv10,
         {justifyContent: 'space-between', paddingTop: 0},
       ]}>
-      <View
-        style={[STYLES.width100, STYLES.ph15, STYLES.flexCol, STYLES.center]}>
+      <View style={[STYLES.width100, STYLES.flexCol, STYLES.center]}>
         <SideDrawerOption
           active={isCreateInfo}
           onPress={isCreateInfo ? navigation.closeDrawer : toCreateInfo}
@@ -50,6 +51,13 @@ export const CreateEventDrawer = ({
           active={isCreateImages}
           onPress={isCreateImages ? navigation.closeDrawer : toCreateImages}
           text="Event Images"
+        />
+        <SideDrawerOption
+          active={isCreateVenues}
+          onPress={
+            isCreateVenues ? navigation.closeDrawer : toCreateEventVenues
+          }
+          text="Event Venues"
         />
       </View>
       <View

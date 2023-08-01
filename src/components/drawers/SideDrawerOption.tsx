@@ -22,10 +22,10 @@ export const SideDrawerOption = ({
         STYLES.width100,
         STYLES.border,
         active ? STYLES.bgSecondary : undefined,
-        active ? STYLES.pv20 : STYLES.pv15,
+        STYLES.pv20,
         STYLES.ph15,
         {
-          marginTop: 15,
+          // marginTop: 15,
           borderTopWidth: 0,
           borderLeftWidth: 0,
           borderRightWidth: 0,

@@ -1,5 +1,5 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {CreateImagesPage, CreateInfoPage} from '../pages';
+import {CreateEventVenuePage, CreateImagesPage, CreateInfoPage} from '../pages';
 import {CreateEventDrawerList, CreateEventStackList} from './types';
 import {CreateEventDrawer} from '../components';
 import {createStackNavigator} from '@react-navigation/stack';
@@ -19,6 +19,7 @@ const CreateEventStackNavigation = () => {
       }}>
       <SScreen name="CreateInfo" component={CreateInfoPage} />
       <SScreen name="CreateImages" component={CreateImagesPage} />
+      <SScreen name="CreateVenues" component={CreateEventVenuePage} />
     </SNavigator>
   );
 };

@@ -1,8 +1,10 @@
-import {ReactNode} from 'react';
+import {ReactNode, useEffect} from 'react';
 import {STYLES, ScreenHeight} from '../../Styles';
 import {Animated, ViewStyle} from 'react-native';
 import {useCardAnimation} from '@react-navigation/stack';
 import {colorFormatter} from '../../utils';
+import {useAppProvider} from '../../providers';
+import {useInit} from '../../hooks';
 
 type SlideUpModal = {
   children: ReactNode;
@@ -12,6 +14,14 @@ type SlideUpModal = {
 
 export const SlideUpModal = ({children, color, styles}: SlideUpModal) => {
   const {current} = useCardAnimation();
+  const {setSafeAreaTopColor} = useAppProvider();
+
+  useEffect(() => {
+    setSafeAreaTopColor('secondary-opaque');
+    return () => {
+      setSafeAreaTopColor('white');
+    };
+  }, []);
 
   return (
     <Animated.View
@@ -21,7 +31,6 @@ export const SlideUpModal = ({children, color, styles}: SlideUpModal) => {
         // STYLES.center,
         STYLES.bgSecondaryOpaque,
         {
-          backgroundColor: colorFormatter(color),
           transform: [
             {
               translateY: current.progress.interpolate({
@@ -32,6 +41,11 @@ export const SlideUpModal = ({children, color, styles}: SlideUpModal) => {
             },
           ],
         },
+        color
+          ? {
+              backgroundColor: colorFormatter(color),
+            }
+          : undefined,
         styles,
       ]}>
       {children}

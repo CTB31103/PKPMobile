@@ -1,3 +1,5 @@
+export type JoinableSetterKey = "applied" | "invited" | "denied" | "accepted";
+
 export interface IJoinable {
   allowApplications: boolean;
 
