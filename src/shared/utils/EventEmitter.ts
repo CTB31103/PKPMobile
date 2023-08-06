@@ -1,5 +1,6 @@
 export enum EmitterEvents {
   CreateEventVenueModalClose = 'CreateEventVenueModalClose',
+  CreateEventServiceModalClose = 'CreateEventServiceModalClose',
 }
 
 type EventEmitterType = {

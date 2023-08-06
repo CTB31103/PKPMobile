@@ -10,3 +10,6 @@ export * from './CreateImagesPage.tsx';
 export * from './CreateEventVenuePage.tsx';
 export * from './UserVenuesPage.tsx';
 export * from './CreateVenuePage.tsx';
+export * from './UserServicesPage.tsx';
+export * from './CreateServicePage.tsx';
+export * from './CreateEventServicePage.tsx';

@@ -31,3 +31,6 @@ export * from './useCreateVenue';
 export * from './useCreateFloorPlan';
 export * from './useGetVenues';
 export * from './useGetUserVenues';
+export * from './useCreateService';
+export * from './useCreateEventService';
+export * from './useGetServices';

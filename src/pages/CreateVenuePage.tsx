@@ -1,12 +1,6 @@
 import {ScrollView, Text, View} from 'react-native';
 import {STYLES} from '../Styles';
-import {
-  useCreateVenue,
-  useDims,
-  useInit,
-  useSetHeader,
-  useSuccess,
-} from '../hooks';
+import {useCreateVenue, useDims, useSetHeader, useSuccess} from '../hooks';
 import {CreateVenueProps} from '../navigation';
 import {
   AddressInputs,
@@ -14,13 +8,10 @@ import {
   CheckBox,
   FloorPlanForm,
   NumberInput,
-  OptionInput,
   Separator,
   TextInp,
   TitleHeader,
 } from '../components';
-import {useEffect} from 'react';
-import {stringify} from '../utils';
 
 export const CreateVenuePage = ({navigation}: CreateVenueProps) => {
   useSetHeader(

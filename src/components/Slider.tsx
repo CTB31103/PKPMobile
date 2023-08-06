@@ -137,12 +137,12 @@ export const Slider = ({
         }
 
         if (vertical) {
-          console.log(`Trans Y: ${Math.floor(value)}`);
-          console.log(``);
+          // console.log(`Trans Y: ${Math.floor(value)}`);
+          // console.log(``);
           translateY.value = value;
         } else {
-          console.log(`Trans X: ${Math.floor(value)}`);
-          console.log(``);
+          // console.log(`Trans X: ${Math.floor(value)}`);
+          // console.log(``);
           translateX.value = value;
         }
       },
@@ -210,7 +210,22 @@ export const Slider = ({
       ]}>
       <LoadingModal loading={loading} />
 
-      <PanGestureHandler onGestureEvent={onGesture}>
+      {!disabled ? (
+        <PanGestureHandler onGestureEvent={onGesture}>
+          <Animated.View
+            onLayout={onContentLayout}
+            style={[
+              STYLES.width100,
+              STYLES.height100,
+              STYLES.relative,
+              vertical ? STYLES.flexCol : STYLES.flexRow,
+              animStyle,
+              style?.scroll,
+            ]}>
+            {children}
+          </Animated.View>
+        </PanGestureHandler>
+      ) : (
         <Animated.View
           onLayout={onContentLayout}
           style={[
@@ -223,7 +238,7 @@ export const Slider = ({
           ]}>
           {children}
         </Animated.View>
-      </PanGestureHandler>
+      )}
 
       {arrows && canBack ? (
         <View

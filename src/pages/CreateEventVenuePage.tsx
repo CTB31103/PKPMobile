@@ -10,7 +10,13 @@ import {
   useTimeout,
 } from '../hooks';
 import {CreateEventVenuesProps} from '../navigation';
-import {DateCard, Loading, Statistic, VenueCard} from '../components';
+import {
+  BorderButton,
+  DateCard,
+  Loading,
+  Statistic,
+  VenueCard,
+} from '../components';
 import {TitleHeader} from '../components/separators';
 import {IEventDate, IVenue} from '../interfaces';
 import {useEffect} from 'react';
@@ -20,6 +26,7 @@ export const CreateEventVenuePage = ({
   route,
   navigation,
 }: CreateEventVenuesProps) => {
+  const routeDraftId = route.params?.draftId;
   const draftId = route.params?.draftId;
   const drawerStatus = useDrawerStatus();
   const isOpen = drawerStatus === 'open';
@@ -115,106 +122,119 @@ export const CreateEventVenuePage = ({
       dates: selectedDates,
     });
   };
+  const goToAddEventServices = () => {
+    let params = draftId ? {draftId} : undefined;
+    navigation.navigate(`CreateServices`, params);
+  };
 
   return (
-    <ScrollView style={[STYLES.page, STYLES.ph30, STYLES.pv15]}>
-      <View style={[STYLES.center]}>
-        <Text
+    <View style={[STYLES.page]}>
+      <ScrollView style={[STYLES.ph30, STYLES.pv15]}>
+        <View style={[STYLES.center]}>
+          <Text
+            style={[
+              STYLES.fs2,
+              STYLES.textCenter,
+              STYLES.bold,
+              STYLES.colorSecondary,
+              {marginBottom: 10},
+            ]}>
+            Add Venues
+          </Text>
+          <Text
+            style={[
+              STYLES.fs1,
+              STYLES.textCenter,
+              STYLES.colorSecondary,
+              {marginBottom: 10},
+            ]}>
+            Tell your customers where your event will be held. You can choose to
+            <Text style={[STYLES.bold]}>select</Text> your own{' '}
+            <Text style={[STYLES.bold]}>venue</Text> or search registered{' '}
+            <Text style={[STYLES.bold]}>Venue Hosts</Text> and choose a venue to{' '}
+            <Text style={[STYLES.bold]}>invite</Text>. Any dates left unassigned
+            a venue will be available for application by a venue host which can
+            be <Text style={[STYLES.bold]}>reviewed and accepted by you.</Text>
+          </Text>
+        </View>
+
+        <View
           style={[
-            STYLES.fs2,
-            STYLES.textCenter,
-            STYLES.bold,
-            STYLES.colorSecondary,
-            {marginBottom: 10},
+            STYLES.flexRow,
+            {flexWrap: 'wrap', justifyContent: 'space-between'},
           ]}>
-          Add Venues
-        </Text>
-        <Text
-          style={[
-            STYLES.fs1,
-            STYLES.textCenter,
-            STYLES.colorSecondary,
-            {marginBottom: 10},
-          ]}>
-          Tell your customers where your event will be held. You can choose to
-          <Text style={[STYLES.bold]}>select</Text> your own{' '}
-          <Text style={[STYLES.bold]}>venue</Text> or search registered{' '}
-          <Text style={[STYLES.bold]}>Venue Hosts</Text> and choose a venue to{' '}
-          <Text style={[STYLES.bold]}>invite</Text>. Any dates left unassigned a
-          venue will be available for application by a venue host which can be{' '}
-          <Text style={[STYLES.bold]}>reviewed and accepted by you.</Text>
-        </Text>
-      </View>
-
-      <View
-        style={[
-          STYLES.flexRow,
-          {flexWrap: 'wrap', justifyContent: 'space-between'},
-        ]}>
-        {dates.map(date => {
-          return (
-            <DateCard
-              disabled={disabledDates.includes(date.dateId)}
-              active={selectedDates.includes(date.dateId)}
-              key={date.dateId}
-              date={date}
-              onClick={() => selectDate(date.dateId)}
-            />
-          );
-        })}
-      </View>
-
-      <View>
-        <Statistic
-          title="Select From My Venues"
-          icon={pressed => ({
-            name: 'right',
-            color: pressed ? 'primary' : 'secondary',
-          })}
-          onPress={goToAddUserVenue}
-        />
-        <Statistic
-          title="Invite Venue Host"
-          icon={pressed => ({
-            name: 'right',
-            color: pressed ? 'primary' : 'secondary',
-          })}
-          onPress={() => {}}
-        />
-        <Statistic
-          title="Solicitation Settings"
-          icon={pressed => ({
-            name: 'right',
-            color: pressed ? 'primary' : 'secondary',
-          })}
-          onPress={() => {}}
-        />
-      </View>
-
-      <TitleHeader styles={{root: {marginBottom: 0}}} title="Admitted Venues" />
-
-      <View style={[STYLES.flexRow, {flexWrap: 'wrap'}]}>
-        {eventVenueLoading || usersLoading || publicLoading ? (
-          <View style={[STYLES.width100, STYLES.center, STYLES.mv20]}>
-            <Loading color={COLORS.secondary} size={STYLES.fs3.fontSize} />
-          </View>
-        ) : (
-          admittedVenues.map(venue => {
+          {dates.map(date => {
             return (
-              <VenueCard
-                key={venue.venueId}
-                onPress={() => {
-                  setIsRemoving(true);
-                  selectVenue(venue);
-                }}
-                venue={venue}
+              <DateCard
+                disabled={disabledDates.includes(date.dateId)}
+                active={selectedDates.includes(date.dateId)}
+                key={date.dateId}
+                date={date}
+                onClick={() => selectDate(date.dateId)}
               />
             );
-          })
-        )}
-      </View>
+          })}
+        </View>
 
-      <View style={{height: 75}} />
-    </ScrollView>
+        <View>
+          <Statistic
+            title="Select From My Venues"
+            icon={pressed => ({
+              name: 'right',
+              color: pressed ? 'primary' : 'secondary',
+            })}
+            onPress={goToAddUserVenue}
+          />
+          <Statistic
+            title="Invite Venue Host"
+            icon={pressed => ({
+              name: 'right',
+              color: pressed ? 'primary' : 'secondary',
+            })}
+            onPress={() => {}}
+          />
+          <Statistic
+            title="Solicitation Settings"
+            icon={pressed => ({
+              name: 'right',
+              color: pressed ? 'primary' : 'secondary',
+            })}
+            onPress={() => {}}
+          />
+        </View>
+
+        <TitleHeader
+          styles={{root: {marginBottom: 0}}}
+          title="Admitted Venues"
+        />
+
+        <View style={[STYLES.flexRow, {flexWrap: 'wrap'}]}>
+          {eventVenueLoading || usersLoading || publicLoading ? (
+            <View style={[STYLES.width100, STYLES.center, STYLES.mv20]}>
+              <Loading color={COLORS.secondary} size={STYLES.fs3.fontSize} />
+            </View>
+          ) : (
+            admittedVenues.map(venue => {
+              return (
+                <VenueCard
+                  key={venue.venueId}
+                  onPress={() => {
+                    setIsRemoving(true);
+                    selectVenue(venue);
+                  }}
+                  venue={venue}
+                />
+              );
+            })
+          )}
+        </View>
+
+        <View style={{height: 75}} />
+      </ScrollView>
+
+      <View style={[STYLES.center, STYLES.ph30]}>
+        <BorderButton text="Next" onPress={goToAddEventServices} />
+      </View>
+    </View>
   );
 };

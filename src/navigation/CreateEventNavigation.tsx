@@ -1,5 +1,10 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
-import {CreateEventVenuePage, CreateImagesPage, CreateInfoPage} from '../pages';
+import {
+  CreateEventServicePage,
+  CreateEventVenuePage,
+  CreateImagesPage,
+  CreateInfoPage,
+} from '../pages';
 import {CreateEventDrawerList, CreateEventStackList} from './types';
 import {CreateEventDrawer} from '../components';
 import {createStackNavigator} from '@react-navigation/stack';
@@ -16,10 +21,12 @@ const CreateEventStackNavigation = () => {
       screenOptions={{
         headerShown: false,
         presentation: 'card',
+        gestureEnabled: true,
       }}>
       <SScreen name="CreateInfo" component={CreateInfoPage} />
       <SScreen name="CreateImages" component={CreateImagesPage} />
       <SScreen name="CreateVenues" component={CreateEventVenuePage} />
+      <SScreen name="CreateServices" component={CreateEventServicePage} />
     </SNavigator>
   );
 };
@@ -33,6 +40,7 @@ export const CreateEventNavigation = () => {
       screenOptions={{
         headerShown: false,
         unmountOnBlur: true,
+        swipeEnabled: false,
       }}>
       <DScreen name="Stack" component={CreateEventStackNavigation} />
     </DNavigator>

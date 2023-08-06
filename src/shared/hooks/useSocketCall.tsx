@@ -2,17 +2,20 @@ import {stringify} from '../utils';
 import {useSocket} from '../../providers';
 import {useEffect, useRef, useState} from 'react';
 
-export const useSocketCall = (): ((
+export type UseSocketCallType = (
   dest: string,
   data: any,
   success: (data: any) => void,
   error: (err: any) => void,
-) => void) => {
+) => void;
+
+export const useSocketCall = (): UseSocketCallType => {
   const {socket} = useSocket();
 
   const successCb = useRef((data: any) => {});
   const errorCb = useRef((err: any) => {});
 
+  const ran = useRef(0);
   const [destination, setDestination] = useState('');
   const [data, setData] = useState<any | null>(null);
 
@@ -28,13 +31,17 @@ export const useSocketCall = (): ((
     if (!socket) return;
 
     socket.on(destSuccess, data => {
+      if (ran.current !== 0) return;
       successCb.current(data);
       setData(null);
+      ran.current += 1;
     });
 
     socket.on(destFail, err => {
+      if (ran.current !== 0) return;
       errorCb.current(err);
       setData(null);
+      ran.current += 1;
     });
   }, [socket, destination]);
 
@@ -52,7 +59,9 @@ export const useSocketCall = (): ((
 
   const runSocketCall = () => {
     if (!socket) return errorCb.current('No Connection');
+    if (data === null) return;
 
+    ran.current = 0;
     socket.emit(destination, data);
   };
 

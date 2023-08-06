@@ -19,6 +19,7 @@ export const CreateEventDrawer = ({
   const isCreateInfo = subTitle === 'Basic Info';
   const isCreateImages = subTitle === 'Event Images';
   const isCreateVenues = subTitle === 'Event Venues';
+  const isCreateServices = subTitle === 'Event Services';
 
   useEffect(() => {
     // console.log(route);
@@ -31,6 +32,7 @@ export const CreateEventDrawer = ({
   const toCreateInfo = () => navigation.navigate('CreateInfo');
   const toCreateImages = () => navigation.navigate('CreateImages');
   const toCreateEventVenues = () => navigation.navigate('CreateVenues');
+  const toCreateEventServices = () => navigation.navigate('CreateServices');
 
   return (
     <View
@@ -58,6 +60,13 @@ export const CreateEventDrawer = ({
             isCreateVenues ? navigation.closeDrawer : toCreateEventVenues
           }
           text="Event Venues"
+        />
+        <SideDrawerOption
+          active={isCreateServices}
+          onPress={
+            isCreateServices ? navigation.closeDrawer : toCreateEventServices
+          }
+          text="Event Services"
         />
       </View>
       <View

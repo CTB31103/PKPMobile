@@ -4,7 +4,7 @@ import {
   NavigatorScreenParams,
 } from '@react-navigation/native';
 import {StackScreenProps} from '@react-navigation/stack';
-import {IEventDate, IVenue} from '../interfaces';
+import {IEventDate, IService, IVenue} from '../interfaces';
 
 export type RootStackList = {
   SignUp?: {userId: string};
@@ -18,6 +18,12 @@ export type RootStackList = {
       }
     | undefined;
   CreateVenue: {venue: IVenue} | undefined;
+  UserServices:
+    | {
+        dates: string[];
+      }
+    | undefined;
+  CreateService: {service: IService} | undefined;
   UserDrawer: NavigatorScreenParams<UserDrawerNavList>;
   ScheduledEvents: undefined;
   CreateEvent: NavigatorScreenParams<CreateEventDrawerList>;
@@ -28,8 +34,10 @@ export type RootStackList = {
   CreateEventVenuesModal: {
     dates: IEventDate[];
     venue: IVenue;
-    // onSubmit: () => void;
-    // onClose: () => void;
+  };
+  CreateEventServicesModal: {
+    dates: IEventDate[];
+    service: IService;
   };
 };
 
@@ -45,6 +53,7 @@ export type CreateEventStackList = {
   CreateInfo: {draftId: string} | undefined;
   CreateImages: {draftId: string} | undefined;
   CreateVenues: {draftId: string} | undefined;
+  CreateServices: {draftId: string} | undefined;
 };
 
 /**
@@ -83,9 +92,21 @@ export type UserVenuesProps = StackScreenProps<
   'RootStack'
 >;
 
+export type UserServicesProps = StackScreenProps<
+  RootStackList,
+  'UserServices',
+  'RootStack'
+>;
+
 export type CreateVenueProps = StackScreenProps<
   RootStackList,
   'CreateVenue',
+  'RootStack'
+>;
+
+export type CreateServiceProps = StackScreenProps<
+  RootStackList,
+  'CreateService',
   'RootStack'
 >;
 
@@ -116,6 +137,12 @@ export type AddBankModalProps = StackScreenProps<
 export type CreateEventVenuesModalProps = StackScreenProps<
   RootStackList,
   'CreateEventVenuesModal',
+  'RootStack'
+>;
+
+export type CreateEventServicesModalProps = StackScreenProps<
+  RootStackList,
+  'CreateEventServicesModal',
   'RootStack'
 >;
 
@@ -150,6 +177,14 @@ export type CreateImagesProps = CompositeScreenProps<
 
 export type CreateEventVenuesProps = CompositeScreenProps<
   StackScreenProps<CreateEventStackList, 'CreateVenues', 'CreateEventStack'>,
+  CompositeScreenProps<
+    DrawerScreenProps<CreateEventDrawerList, 'Stack', 'CreateDrawer'>,
+    StackScreenProps<RootStackList>
+  >
+>;
+
+export type CreateEventServicesProps = CompositeScreenProps<
+  StackScreenProps<CreateEventStackList, 'CreateServices', 'CreateEventStack'>,
   CompositeScreenProps<
     DrawerScreenProps<CreateEventDrawerList, 'Stack', 'CreateDrawer'>,
     StackScreenProps<RootStackList>

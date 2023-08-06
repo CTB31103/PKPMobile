@@ -334,7 +334,7 @@ export const CreateImagesPage = ({navigation, route}: CreateImagesProps) => {
         </Slider>
       </View>
 
-      <View style={[STYLES.mv15, STYLES.ph30]}>
+      <View style={[STYLES.ph30]}>
         <BorderButton
           onPress={cropFormOpen ? openAll : onNext}
           text={cropFormOpen ? 'Done' : 'Next'}
