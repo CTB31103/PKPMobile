@@ -1,6 +1,20 @@
 import { IJoinable } from "./joinable";
 import { MyImage } from "./myImage";
 
+export enum EventTeamMemberRole {
+  TicketScanners = "ticketScanners",
+  Performers = "performers",
+  Sponsors = "sponsors",
+  Promoters = "promoters",
+}
+
+export const ALL_EVENT_TEAM_MEMBER_ROLES: EventTeamMemberRole[] = [
+  EventTeamMemberRole.TicketScanners,
+  EventTeamMemberRole.Performers,
+  EventTeamMemberRole.Sponsors,
+  EventTeamMemberRole.Promoters,
+];
+
 export enum EventKind {
   Draft = "Draft",
   Posted = "Posted",

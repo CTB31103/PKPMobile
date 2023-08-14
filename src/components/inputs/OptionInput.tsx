@@ -1,4 +1,4 @@
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {Pressable, StyleSheet, Text, View, ViewStyle} from 'react-native';
 import React from 'react';
 import {useOpen} from '../../hooks';
 import {STYLES} from '../../Styles';
@@ -10,6 +10,9 @@ type OptionInputProps = {
   setValue: (val: string) => void;
   options: Options[];
   placeHolder?: string;
+  styles?: {
+    root?: ViewStyle;
+  };
 };
 
 type Options = {
@@ -33,6 +36,8 @@ const OptionInputOption = ({
       onPress={onPress}
       style={({pressed}) => [
         STYLES.pv10,
+        STYLES.bgWhite,
+        pressed ? STYLES.shadow1 : undefined,
         {marginTop: STYLES.mv10.marginVertical},
         STYLES.ph10,
         STYLES.border,
@@ -57,6 +62,7 @@ export const OptionInput = ({
   setValue,
   placeHolder,
   options,
+  styles,
 }: OptionInputProps) => {
   const selected = options.filter(val => val.value === value)[0];
   const {isOpen, toggle} = useOpen();
@@ -66,7 +72,7 @@ export const OptionInput = ({
     toggle();
   };
   return (
-    <View style={[STYLES.mv10, STYLES.width100]}>
+    <View style={[STYLES.mv10, STYLES.width100, styles?.root]}>
       <Pressable
         onPress={toggle}
         style={({pressed}) => []}
@@ -86,6 +92,7 @@ export const OptionInput = ({
                 STYLES.rad10,
                 STYLES.ph10,
                 STYLES.pv10,
+                STYLES.bgWhite,
                 {borderColor: pressed ? colorFormatter('primary') : undefined},
               ]}>
               <Text
@@ -94,7 +101,7 @@ export const OptionInput = ({
                   STYLES.fs2,
                   STYLES.bold,
                 ]}>
-                {selected.text ?? value}
+                {selected?.text ?? value}
               </Text>
             </View>
           </View>

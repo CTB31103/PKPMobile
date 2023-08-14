@@ -1,6 +1,7 @@
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {
   CreateEventServicePage,
+  CreateEventTeamMembersPage,
   CreateEventVenuePage,
   CreateImagesPage,
   CreateInfoPage,
@@ -27,6 +28,10 @@ const CreateEventStackNavigation = () => {
       <SScreen name="CreateImages" component={CreateImagesPage} />
       <SScreen name="CreateVenues" component={CreateEventVenuePage} />
       <SScreen name="CreateServices" component={CreateEventServicePage} />
+      <SScreen
+        name="CreateTeamMembers"
+        component={CreateEventTeamMembersPage}
+      />
     </SNavigator>
   );
 };

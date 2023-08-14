@@ -11,6 +11,8 @@ import {
   CreateVenuePage,
   CreateServicePage,
   UserServicesPage,
+  CreateTeamMemberPage,
+  CreatedUsersPage,
 } from '../pages';
 import {DrawerNav} from './DrawerNav';
 import Toast from 'react-native-toast-message';
@@ -20,6 +22,7 @@ import {
   AddBankModal,
   AddCardModal,
   CreateEventServicesModal,
+  CreateEventTeamMembersModal,
   CreateEventVenuesModal,
   Header,
 } from '../components';
@@ -53,6 +56,8 @@ const RootStack = () => {
           <Screen name="CreateVenue" component={CreateVenuePage} />
           <Screen name="UserServices" component={UserServicesPage} />
           <Screen name="CreateService" component={CreateServicePage} />
+          <Screen name="CreatedUsers" component={CreatedUsersPage} />
+          <Screen name="CreateTeamMember" component={CreateTeamMemberPage} />
           <Screen name="ScheduledEvents" component={ScheduledEventsPage} />
         </Group>
         <Group
@@ -68,6 +73,10 @@ const RootStack = () => {
           <Screen
             name="CreateEventServicesModal"
             component={CreateEventServicesModal}
+          />
+          <Screen
+            name="CreateEventTeamMembersModal"
+            component={CreateEventTeamMembersModal}
           />
           <Screen
             options={{headerShown: true}}

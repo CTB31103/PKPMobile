@@ -9,3 +9,4 @@ export * from './TryCatch';
 export * from './Base64';
 export * from './Log';
 export * from './EventEmitter';
+export * from './isOfType';

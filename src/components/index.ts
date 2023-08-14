@@ -11,6 +11,7 @@ export * from './UserPhoto';
 export * from './TouchText';
 export * from './Statistic';
 export * from './modals';
+export * from './layout';
 export * from './cards';
 export * from './Slider';
 export * from './separators';

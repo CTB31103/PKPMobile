@@ -146,7 +146,7 @@ export const UserServicesPage = ({navigation, route}: UserServicesProps) => {
             <Text
               style={[STYLES.fs1, STYLES.textCenter, STYLES.colorSecondary]}>
               Choose a <Text style={[STYLES.bold]}>date or dates</Text> and a{' '}
-              <Text style={[STYLES.bold]}>venue</Text> to add it as a location
+              <Text style={[STYLES.bold]}>service</Text> to add it as a location
               where your event will take place
             </Text>
             <View

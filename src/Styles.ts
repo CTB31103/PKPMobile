@@ -42,6 +42,9 @@ export const STYLES = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  flexWrap: {
+    flexWrap: 'wrap',
+  },
 
   mv5: {marginVertical: 5},
   mv10: {marginVertical: 10},

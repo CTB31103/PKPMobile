@@ -57,6 +57,7 @@ export function TextInp({
           STYLES.border,
           STYLES.rad10,
           STYLES.flexRow,
+          STYLES.bgWhite,
           {
             borderColor: isOpen ? colorFormatter('primary') : undefined,
           },

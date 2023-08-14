@@ -5,9 +5,10 @@ import {colorFormatter} from '../utils';
 type UserPhotoType = {
   size?: number;
   onPress?: () => void;
+  color?: string;
 };
 
-export const UserPhoto = ({size, onPress}: UserPhotoType) => {
+export const UserPhoto = ({size, onPress, color}: UserPhotoType) => {
   const dimension = size ? 50 * size : 50;
   return (
     <Pressable
@@ -16,9 +17,9 @@ export const UserPhoto = ({size, onPress}: UserPhotoType) => {
           width: dimension,
           height: dimension,
           borderRadius: dimension,
-          backgroundColor: colorFormatter(
-            onPress && pressed ? 'primary' : 'secondary',
-          ),
+          backgroundColor:
+            color ??
+            colorFormatter(onPress && pressed ? 'primary' : 'secondary'),
         },
       ]}
       children={({pressed}) => (

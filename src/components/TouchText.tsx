@@ -1,4 +1,4 @@
-import {Pressable, Text, TextStyle, ViewStyle} from 'react-native';
+import {Pressable, StyleProp, Text, TextStyle, ViewStyle} from 'react-native';
 import {STYLES} from '../Styles';
 import {colorFormatter} from '../utils';
 
@@ -10,8 +10,8 @@ type TouchTextProps = {
     inactive?: string;
   };
   styles?: {
-    press?: ViewStyle;
-    text?: TextStyle;
+    press?: ViewStyle | StyleProp<ViewStyle>;
+    text?: TextStyle | StyleProp<TextStyle>;
   };
 };
 

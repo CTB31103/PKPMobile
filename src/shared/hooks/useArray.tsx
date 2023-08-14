@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { useOnChange } from "./useOnChange";
 
-export function useArray<T>(initArr?: T[]): [
+export type UseArrayReturnType<T> = [
   T[],
   {
     setValidator: (callBack: (arr: T[], val: T) => boolean) => void;
@@ -12,7 +12,9 @@ export function useArray<T>(initArr?: T[]): [
   },
   number,
   () => void
-] {
+];
+
+export function useArray<T>(initArr?: T[]): UseArrayReturnType<T> {
   const [array, setArray, arrayChange, resetArrayChange] = useOnChange<T[]>(
     initArr ?? []
   );

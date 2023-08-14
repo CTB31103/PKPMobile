@@ -10,6 +10,7 @@ import {useDrawerStatus} from '@react-navigation/drawer';
 import {CreateEventServicesProps} from '../navigation';
 import {COLORS, STYLES} from '../Styles';
 import {
+  BorderButton,
   DateCard,
   Loading,
   ServiceCard,
@@ -19,12 +20,14 @@ import {
 import {IEventDate, IService} from '../interfaces';
 import {EmitterEvents, EventEmitter} from '../utils';
 import {useEffect} from 'react';
+import {useEvent} from '../providers';
 
 export const CreateEventServicePage = ({
   navigation,
   route,
 }: CreateEventServicesProps) => {
-  const draftId = route.params?.draftId;
+  const {event} = useEvent();
+  const draftId = route.params?.draftId ?? event?.draftId;
   const drawerStatus = useDrawerStatus();
   const isOpen = drawerStatus === 'open';
   useGetDraft(draftId, false);
@@ -132,6 +135,11 @@ export const CreateEventServicePage = ({
     setSelectedDates([]);
   };
 
+  const goToAddEventTeamMembers = () => {
+    let params = draftId ? {draftId} : undefined;
+    navigation.navigate(`CreateTeamMembers`, params);
+  };
+
   return (
     <View style={[STYLES.page]}>
       <ScrollView style={[STYLES.ph30, STYLES.pv15]}>
@@ -234,6 +242,9 @@ export const CreateEventServicePage = ({
 
         <View style={{height: 75}} />
       </ScrollView>
+      <View style={[STYLES.center, STYLES.ph30]}>
+        <BorderButton text="Next" onPress={goToAddEventTeamMembers} />
+      </View>
     </View>
   );
 };

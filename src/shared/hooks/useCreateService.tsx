@@ -1,8 +1,8 @@
-import {useState} from 'react';
-import {useSocketCall} from './useSocketCall';
-import {ALL_SERVICE_TYPES, ServiceType} from '../interfaces';
-import {isEmpty, stringify} from '../utils';
-import {useUser} from '../../providers';
+import { useState } from "react";
+import { useSocketCall } from "./useSocketCall";
+import { ALL_SERVICE_TYPES, ServiceType } from "../interfaces";
+import { isEmpty } from "../utils";
+import { useUser } from "../../providers";
 
 type UseCreateServiceProps = {
   serviceId: string;
@@ -13,17 +13,17 @@ const initialError = {
   desc: false,
   serviceType: false,
 
-  server: '',
+  server: "",
   user: false,
 };
 
 export const useCreateService = (props?: UseCreateServiceProps) => {
-  const {user, setUser} = useUser();
+  const { user, setUser } = useUser();
   const setSocket = useSocketCall();
 
-  const [title, setTitle] = useState('');
-  const [desc, setDesc] = useState('');
-  const [serviceType, setServiceType] = useState<ServiceType>('Food');
+  const [title, setTitle] = useState("");
+  const [desc, setDesc] = useState("");
+  const [serviceType, setServiceType] = useState<ServiceType>("Food");
   const [error, setError] = useState(initialError);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -34,7 +34,7 @@ export const useCreateService = (props?: UseCreateServiceProps) => {
 
     if (!validate()) return;
 
-    if (!user) return badCall(prev => ({...prev, user: true}));
+    if (!user) return badCall((prev) => ({ ...prev, user: true }));
 
     setSuccess(false);
     setLoading(true);
@@ -58,14 +58,14 @@ export const useCreateService = (props?: UseCreateServiceProps) => {
       serviceType,
     };
 
-    setSocket('services:create:host', data, success, fail);
+    setSocket("services:create:host", data, success, fail);
   };
 
   const validate = () => {
-    if (isEmpty(title)) return badCall(prev => ({...prev, title: true}));
-    if (isEmpty(desc)) return badCall(prev => ({...prev, desc: true}));
+    if (isEmpty(title)) return badCall((prev) => ({ ...prev, title: true }));
+    if (isEmpty(desc)) return badCall((prev) => ({ ...prev, desc: true }));
     if (isEmpty(serviceType))
-      return badCall(prev => ({...prev, serviceType: true}));
+      return badCall((prev) => ({ ...prev, serviceType: true }));
 
     return true;
   };
