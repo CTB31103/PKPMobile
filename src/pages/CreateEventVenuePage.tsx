@@ -120,6 +120,7 @@ export const CreateEventVenuePage = ({
   const goToAddUserVenue = () => {
     navigation.navigate('UserVenues', {
       dates: selectedDates,
+      fromTickets: false,
     });
   };
   const goToAddEventServices = () => {

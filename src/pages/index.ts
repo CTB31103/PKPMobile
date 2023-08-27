@@ -16,3 +16,5 @@ export * from './CreateEventServicePage.tsx';
 export * from './CreateTeamMemberPage.tsx';
 export * from './CreateEventTeamMembersPage.tsx';
 export * from './CreatedUsersPage.tsx';
+export * from './CreateEventTicketPage.tsx';
+export * from './CreateEventTicketsPage.tsx';

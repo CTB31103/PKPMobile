@@ -14,6 +14,8 @@ import {
   useToast,
 } from '../../hooks';
 import {EmitterEvents, EventEmitter} from '../../utils';
+import {VenueHeader} from '../layout';
+import {useAppProvider} from '../../providers';
 
 export const CreateEventVenuesModal = ({
   navigation,
@@ -22,6 +24,7 @@ export const CreateEventVenuesModal = ({
   const dates = route.params.dates;
   const venue = route.params.venue;
   const {successMessage} = useToast();
+  const {setSafeAreaTopColor} = useAppProvider();
   const {
     selectDate,
     selectVenue,
@@ -81,6 +84,7 @@ export const CreateEventVenuesModal = ({
 
   const goBack = () => {
     EventEmitter.dispatch(EmitterEvents.CreateEventVenueModalClose);
+    setSafeAreaTopColor('white');
     navigation.goBack();
   };
 
@@ -98,15 +102,7 @@ export const CreateEventVenuesModal = ({
             width: ScreenWidth - 30,
           },
         ]}>
-        <View style={[STYLES.center, STYLES.width100]}>
-          <Text style={[STYLES.fs2, STYLES.bold, STYLES.colorSecondary]}>
-            {venue.name}
-          </Text>
-          <Text style={[STYLES.fs1, STYLES.textCenter, STYLES.colorSecondary]}>
-            {toFullAddress(venue.address)}
-          </Text>
-          <Separator style={{marginBottom: 0}} />
-        </View>
+        <VenueHeader venue={venue} />
 
         <View
           style={[

@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {useSocketCall} from './useSocketCall';
-import {useAddress} from './useAddress';
+import {UseAddressValue, useAddress} from './useAddress';
 import {useUser} from '../../providers';
 import {useArray} from './useArray';
 import {ALL_AMMENITIES, IFloorPlan, VenueAmmenities} from '../interfaces';
@@ -9,6 +9,31 @@ import {isEmpty} from '../utils';
 type UseCreateVenueProps = {
   venueId?: string;
 };
+
+export type UseCreateVenueValue = {
+  name: string;
+  setName: (val: string) => void;
+  capacity: number;
+  setCapacity: (val: number) => void;
+  allAmmenities: VenueAmmenities[];
+  ammenities: VenueAmmenities[];
+  addAmmenity: (index: VenueAmmenities) => void;
+  removeAmmenity: (index: number) => void;
+  maxFloorPlans: number;
+  floorPlans: IFloorPlan[];
+  addFloorPlan: (i: number, plan: IFloorPlan) => void;
+  removeFloorPlan: (i: number) => void;
+  render: 1[];
+  addRender: () => void;
+  addressProps: UseAddressValue;
+  submit: () => void;
+  success: boolean;
+  loading: boolean;
+  error: UseCreateVenueError;
+  generateError: (key: keyof UseCreateVenueError) => string;
+};
+
+type UseCreateVenueError = typeof initialError;
 
 const initialError = {
   name: false,
@@ -25,7 +50,9 @@ const initialError = {
   server: '',
 };
 
-export const useCreateVenue = (props?: UseCreateVenueProps) => {
+export const useCreateVenue = (
+  props?: UseCreateVenueProps,
+): UseCreateVenueValue => {
   const {user, setUser} = useUser();
   const setSocket = useSocketCall();
 
@@ -166,6 +193,21 @@ export const useCreateVenue = (props?: UseCreateVenueProps) => {
     renderSetter.add(1);
   };
 
+  const generateError = (key: keyof UseCreateVenueError) => {
+    if (key === 'name') return 'Missing Venue Name';
+    if (key === 'country') return "Missing Location's Country";
+    if (key === 'city') return "Missing Location's City";
+    if (key === 'state') return "Missing Location's State";
+    if (key === 'street') return "Missing Location's Street";
+    if (key === 'zip') return "Missing Location's Zip";
+    if (key === 'capacity') return 'Missing Venue Capacity';
+    if (key === 'floorLevels')
+      return 'At least one floor level must be completed';
+    if (key === 'user') return 'Must be logged in to continue';
+
+    return '';
+  };
+
   return {
     name,
     setName,
@@ -176,6 +218,7 @@ export const useCreateVenue = (props?: UseCreateVenueProps) => {
     addAmmenity: ammenitySetters.add,
     removeAmmenity: ammenitySetters.remove,
     maxFloorPlans,
+
     floorPlans,
     addFloorPlan,
     removeFloorPlan,
@@ -186,5 +229,6 @@ export const useCreateVenue = (props?: UseCreateVenueProps) => {
     success,
     loading,
     error,
+    generateError,
   };
 };

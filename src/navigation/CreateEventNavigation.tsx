@@ -5,6 +5,8 @@ import {
   CreateEventVenuePage,
   CreateImagesPage,
   CreateInfoPage,
+  CreateEventTicketsPage,
+  CreateEventTicketPage,
 } from '../pages';
 import {CreateEventDrawerList, CreateEventStackList} from './types';
 import {CreateEventDrawer} from '../components';
@@ -32,6 +34,8 @@ const CreateEventStackNavigation = () => {
         name="CreateTeamMembers"
         component={CreateEventTeamMembersPage}
       />
+      <SScreen name="CreateTickets" component={CreateEventTicketsPage} />
+      <SScreen name="CreateTicket" component={CreateEventTicketPage} />
     </SNavigator>
   );
 };

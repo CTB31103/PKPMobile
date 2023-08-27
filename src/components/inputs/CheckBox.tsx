@@ -22,15 +22,6 @@ type CheckBoxProps = {
 export function CheckBox({value, onPress, placeHolder, styles}: CheckBoxProps) {
   return (
     <View style={[STYLES.mv10, styles?.view]}>
-      {/* <Text
-        style={[
-          STYLES.fs1,
-          isOpen ? STYLES.colorPrimary : STYLES.colorSecondary,
-          {paddingLeft: 10},
-          styles?.placeHolder,
-        ]}>
-        {placeHolder}
-      </Text> */}
       <Pressable
         onPress={onPress}
         style={({pressed}) => [
@@ -39,6 +30,7 @@ export function CheckBox({value, onPress, placeHolder, styles}: CheckBoxProps) {
           STYLES.rad10,
           STYLES.pv10,
           STYLES.ph10,
+          STYLES.bgWhite,
           {
             justifyContent: 'space-between',
             borderColor: pressed ? colorFormatter('primary') : undefined,

@@ -3,19 +3,16 @@ import {useEvent} from '../providers';
 import {CreateTeamMembersProps} from '../navigation';
 import {useDrawerStatus} from '@react-navigation/drawer';
 import {useCreateEventTeamMember, useGetDraft, useSetHeader} from '../hooks';
-import {COLORS, STYLES} from '../Styles';
+import {STYLES} from '../Styles';
 import {
   BorderButton,
   DateCard,
   EventTeamMemberRow,
-  Loading,
   OptionInput,
   Statistic,
-  TitleHeader,
-  UserCard,
 } from '../components';
 import {EventTeamMemberRole, IUser} from '../interfaces';
-import {capitalizeWords, stringify} from '../utils';
+import {capitalizeWords} from '../utils';
 
 export const CreateEventTeamMembersPage = ({
   navigation,
@@ -74,6 +71,17 @@ export const CreateEventTeamMembersPage = ({
       dates: selectedDates,
       role: role ?? selectedRole,
     });
+  };
+
+  const goToCreateEventTickets = () => {
+    navigation.navigate(
+      `CreateTickets`,
+      draftId
+        ? {
+            draftId,
+          }
+        : undefined,
+    );
   };
 
   return (
@@ -198,9 +206,9 @@ export const CreateEventTeamMembersPage = ({
 
         <View style={{height: 75}} />
       </ScrollView>
-      {/* <View style={[STYLES.center, STYLES.ph30]}>
-    <BorderButton text="Next" onPress={goToAddEventTeamMembers} />
-  </View> */}
+      <View style={[STYLES.center, STYLES.ph30]}>
+        <BorderButton text="Next" onPress={goToCreateEventTickets} />
+      </View>
     </View>
   );
 };

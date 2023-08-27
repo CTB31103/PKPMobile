@@ -1,4 +1,4 @@
-import {useSelect} from './useSelect';
+import { useSelect } from "./useSelect";
 
 type UseSelectSingleProps<T> = {
   selected?: T;
@@ -11,9 +11,13 @@ type UseSelectSingleReturnType<T> = [
   (val: T) => void,
   () => void,
   number,
-  number,
+  number
 ];
 
+/**
+ * Returns in order
+ * all array, single selected, select func, clear select func, all array change, select change
+ */
 export const useSelectSingle = <T,>({
   selected,
   from,

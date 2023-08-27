@@ -2,19 +2,23 @@ import {ScrollView, Text, View} from 'react-native';
 import {COLORS, STYLES} from '../Styles';
 import {UserVenuesProps} from '../navigation';
 import {
+  useCreateEventTickets,
   useCreateEventVenue,
+  useCreateTicketLocation,
   useErrorMessage,
+  useHostToTicketVenue,
   useInit,
   useSetHeader,
   useSuccess,
   useToast,
 } from '../hooks';
 import {BorderButton, DateCard, Loading, VenueCard} from '../components';
-import {IEventDate, IVenue} from '../interfaces';
+import {IEventDate, IVenue, VenueKind} from '../interfaces';
 import {useEffect} from 'react';
 import {stringify} from '../utils';
 
 export const UserVenuesPage = ({navigation, route}: UserVenuesProps) => {
+  const fromTickets = route.params?.fromTickets;
   const routeDates = route.params?.dates;
   const isAddingToEvents = routeDates === undefined ? false : true;
   const {successMessage} = useToast();
@@ -46,6 +50,7 @@ export const UserVenuesPage = ({navigation, route}: UserVenuesProps) => {
     [],
     0,
   );
+
   const {
     nonAdmittedUserVenues,
     userVenues,
@@ -66,6 +71,8 @@ export const UserVenuesPage = ({navigation, route}: UserVenuesProps) => {
     submit,
   } = useCreateEventVenue();
 
+  const {userVenues: userTicketVenues} = useCreateEventTickets();
+
   useErrorMessage({
     error,
     generateMessage: key => {
@@ -85,7 +92,7 @@ export const UserVenuesPage = ({navigation, route}: UserVenuesProps) => {
     },
   });
 
-  let showVenues = userVenues;
+  let showVenues = fromTickets ? userTicketVenues : userVenues;
 
   useInit(() => {
     init();
@@ -117,6 +124,8 @@ export const UserVenuesPage = ({navigation, route}: UserVenuesProps) => {
   };
 
   const onVenuePress = (venue: IVenue) => () => {
+    if (fromTickets) return goToTicketLocationModal(venue);
+
     setIsRemoving(false);
     if (selectedVenue?.venueId === venue.venueId) selectVenue(null);
     else selectVenue(venue);
@@ -125,7 +134,18 @@ export const UserVenuesPage = ({navigation, route}: UserVenuesProps) => {
   const onDatePress = (date: IEventDate) => () => selectDate(date.dateId);
 
   const goToCreateVenue = (venue?: IVenue) => {
-    navigation.navigate('CreateVenue', venue ? {venue} : undefined);
+    const params = {
+      venueKind: fromTickets ? VenueKind.TicketVenu : VenueKind.HostVenu,
+      venue,
+    };
+    navigation.navigate('CreateVenue', params);
+  };
+
+  const goToTicketLocationModal = (venue: IVenue) => {
+    navigation.navigate(`CreateTicketLocationModal`, {
+      venue,
+      isAccepting: true,
+    });
   };
 
   return (
@@ -135,28 +155,40 @@ export const UserVenuesPage = ({navigation, route}: UserVenuesProps) => {
           <View style={[STYLES.center, {marginTop: 15}]}>
             <Text
               style={[STYLES.fs1, STYLES.textCenter, STYLES.colorSecondary]}>
-              Choose a <Text style={[STYLES.bold]}>date or dates</Text> and a{' '}
+              Choose a
+              {fromTickets ? (
+                ``
+              ) : (
+                <Text>
+                  <Text style={[STYLES.bold]}>date or dates</Text> and a
+                </Text>
+              )}{' '}
               <Text style={[STYLES.bold]}>venue</Text> to add it as a location
-              where your event will take place
+              where your{' '}
+              {fromTickets
+                ? `customers can purchase tickets`
+                : `event will take place`}
             </Text>
-            <View
-              style={[
-                STYLES.flexRow,
-                STYLES.width100,
-                {flexWrap: 'wrap', justifyContent: 'space-between'},
-              ]}>
-              {dates.map(date => {
-                return (
-                  <DateCard
-                    disabled={disabledDates.includes(date.dateId)}
-                    active={selectedDates.includes(date.dateId)}
-                    key={date.dateId}
-                    date={date}
-                    onClick={onDatePress(date)}
-                  />
-                );
-              })}
-            </View>
+            {!fromTickets ? (
+              <View
+                style={[
+                  STYLES.flexRow,
+                  STYLES.width100,
+                  {flexWrap: 'wrap', justifyContent: 'space-between'},
+                ]}>
+                {dates.map(date => {
+                  return (
+                    <DateCard
+                      disabled={disabledDates.includes(date.dateId)}
+                      active={selectedDates.includes(date.dateId)}
+                      key={date.dateId}
+                      date={date}
+                      onClick={onDatePress(date)}
+                    />
+                  );
+                })}
+              </View>
+            ) : null}
           </View>
         ) : null}
 

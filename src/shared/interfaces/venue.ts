@@ -66,6 +66,8 @@ export interface IVenue {
 export interface ITicketVenue extends IVenue {
   maxPrice: number;
   minPrice: number;
+  eventId?: string;
+  from?: string;
 }
 
 export interface IHostVenue extends IVenue {

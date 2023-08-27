@@ -6,4 +6,5 @@ export * from './useUserStorage';
 export * from './useAutoLogin';
 export * from './useDims';
 export * from './useStripeFuncs';
+export * from './useIsOverflow';
 export * from '../shared/hooks';

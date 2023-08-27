@@ -17,6 +17,7 @@ export type TextInpProps = BaseTextInputProps & {
   large?: boolean;
   secure?: boolean;
   disableCapLock?: boolean;
+  disabled?: boolean;
   styles?: {
     root?: ViewStyle;
     placeHolder?: TextStyle;
@@ -33,6 +34,7 @@ export function TextInp({
   styles,
   secure,
   disableCapLock,
+  disabled,
 }: TextInpProps) {
   const inputRef = useRef<TextInput | null>(null);
   const {isOpen, close, open} = useOpen();
@@ -64,6 +66,7 @@ export function TextInp({
           styles?.border,
         ]}>
         <TextInput
+          editable={!disabled}
           ref={inputRef}
           onFocus={open}
           onBlur={close}

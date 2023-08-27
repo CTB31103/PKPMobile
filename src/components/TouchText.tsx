@@ -5,6 +5,7 @@ import {colorFormatter} from '../utils';
 type TouchTextProps = {
   text?: string;
   onPress?: () => void;
+
   colors?: {
     active?: string;
     inactive?: string;

@@ -7,6 +7,7 @@ import {Loading} from '../Icons';
 
 type BorderButtonProps = BaseButtonProps & {
   loading?: boolean;
+  disabled?: boolean;
   colors?: {
     active?: {
       border?: string;
@@ -42,6 +43,7 @@ type BorderButtonProps = BaseButtonProps & {
 
 export function BorderButton({
   text,
+  disabled,
   onPress,
   styles,
   colors,
@@ -49,6 +51,7 @@ export function BorderButton({
 }: BorderButtonProps) {
   return (
     <Pressable
+      disabled={disabled}
       onPress={onPress}
       style={({pressed}) => [
         STYLES.width100,

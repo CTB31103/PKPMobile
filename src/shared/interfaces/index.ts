@@ -7,3 +7,4 @@ export * from './myImage';
 export * from './venue';
 export * from './service';
 export * from './guards';
+export * from './tickets';

@@ -24,6 +24,7 @@ import {
   CreateEventServicesModal,
   CreateEventTeamMembersModal,
   CreateEventVenuesModal,
+  CreateTicketLocationModal,
   Header,
 } from '../components';
 import {CreateEventNavigation} from './CreateEventNavigation';
@@ -77,6 +78,10 @@ const RootStack = () => {
           <Screen
             name="CreateEventTeamMembersModal"
             component={CreateEventTeamMembersModal}
+          />
+          <Screen
+            name="CreateTicketLocationModal"
+            component={CreateTicketLocationModal}
           />
           <Screen
             options={{headerShown: true}}

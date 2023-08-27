@@ -10,6 +10,7 @@ import {
   IService,
   IUser,
   IVenue,
+  VenueKind,
 } from '../interfaces';
 
 export type RootStackList = {
@@ -21,9 +22,10 @@ export type RootStackList = {
   UserVenues:
     | {
         dates: string[];
+        fromTickets: boolean;
       }
     | undefined;
-  CreateVenue: {venue: IVenue} | undefined;
+  CreateVenue: {venue?: IVenue; venueKind: VenueKind};
   UserServices:
     | {
         dates: string[];
@@ -55,6 +57,10 @@ export type RootStackList = {
     role: EventTeamMemberRole;
     user: IUser;
   };
+  CreateTicketLocationModal: {
+    venue: IVenue;
+    isAccepting: boolean;
+  };
 };
 
 export type UserDrawerNavList = {
@@ -71,6 +77,8 @@ export type CreateEventStackList = {
   CreateVenues: {draftId: string} | undefined;
   CreateServices: {draftId: string} | undefined;
   CreateTeamMembers: {draftId: string} | undefined;
+  CreateTickets: {draftId: string} | undefined;
+  CreateTicket: {draftId: string} | undefined;
 };
 
 /**
@@ -181,6 +189,12 @@ export type CreateEventTeamMembersModalProps = StackScreenProps<
   'RootStack'
 >;
 
+export type CreateTicketLocationModalProps = StackScreenProps<
+  RootStackList,
+  'CreateTicketLocationModal',
+  'RootStack'
+>;
+
 /**
  * User Drawer Nav Types
  */
@@ -232,6 +246,22 @@ export type CreateTeamMembersProps = CompositeScreenProps<
     'CreateTeamMembers',
     'CreateEventStack'
   >,
+  CompositeScreenProps<
+    DrawerScreenProps<CreateEventDrawerList, 'Stack', 'CreateDrawer'>,
+    StackScreenProps<RootStackList>
+  >
+>;
+
+export type CreateTicketsProps = CompositeScreenProps<
+  StackScreenProps<CreateEventStackList, 'CreateTickets', 'CreateEventStack'>,
+  CompositeScreenProps<
+    DrawerScreenProps<CreateEventDrawerList, 'Stack', 'CreateDrawer'>,
+    StackScreenProps<RootStackList>
+  >
+>;
+
+export type CreateTicketProps = CompositeScreenProps<
+  StackScreenProps<CreateEventStackList, 'CreateTicket', 'CreateEventStack'>,
   CompositeScreenProps<
     DrawerScreenProps<CreateEventDrawerList, 'Stack', 'CreateDrawer'>,
     StackScreenProps<RootStackList>

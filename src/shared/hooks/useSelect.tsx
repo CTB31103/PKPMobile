@@ -17,6 +17,7 @@ type UseSelectReturnType<T> = [
   () => void,
   number,
   number,
+  (val: T[]) => void,
 ];
 
 export const useSelect = <T,>({
@@ -73,5 +74,6 @@ export const useSelect = <T,>({
     clearSelect,
     allArrayChange,
     allSelectChange,
+    setSelectArray.set,
   ];
 };

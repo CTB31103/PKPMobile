@@ -7,6 +7,13 @@ import {
   EventKind,
   SellingType,
 } from "./event";
+import {
+  IPurchaseTicket,
+  IRedeemTicket,
+  ITicket,
+  TicketKind,
+  TicketType,
+} from "./tickets";
 import { IBuisness, ICustomer, IMember, ITracking, IUser } from "./user";
 
 type GuardType = {
@@ -22,6 +29,9 @@ type GuardType = {
   postedEvent: IPostedEvent;
   eventDoorMan: IEventDoorMan;
   draft: IDraft;
+  ticket: ITicket;
+  purchaseTicket: IPurchaseTicket;
+  redeemTicket: IRedeemTicket;
 };
 
 export const GUARDS: GuardType = {
@@ -127,7 +137,13 @@ export const GUARDS: GuardType = {
     nationalities: [],
     appliable: false,
     dates: [],
-    purchaseLocations: [],
+    purchaseLocations: {
+      allowApplications: false,
+      invited: [],
+      applied: [],
+      denied: [],
+      accepted: [],
+    },
     eventKind: EventKind.Draft,
     sellingType: SellingType.Free,
   },
@@ -198,7 +214,13 @@ export const GUARDS: GuardType = {
     nationalities: [],
     appliable: false,
     dates: [],
-    purchaseLocations: [],
+    purchaseLocations: {
+      allowApplications: false,
+      invited: [],
+      applied: [],
+      denied: [],
+      accepted: [],
+    },
     eventKind: EventKind.Draft,
     sellingType: SellingType.Free,
   },
@@ -225,8 +247,53 @@ export const GUARDS: GuardType = {
     nationalities: [],
     appliable: false,
     dates: [],
-    purchaseLocations: [],
+    purchaseLocations: {
+      allowApplications: false,
+      invited: [],
+      applied: [],
+      denied: [],
+      accepted: [],
+    },
     eventKind: EventKind.Draft,
     sellingType: SellingType.Free,
+  },
+  ticket: {
+    ticketId: "",
+    ticketKind: TicketKind.Redeemable,
+    ticketType: TicketType.General,
+    price: 0,
+    title: "",
+    desc: "",
+    instructions: "",
+    eventDates: [],
+    private: false,
+  },
+  purchaseTicket: {
+    groupId: "",
+    sold: 0,
+    quantity: 0,
+    ticketId: "",
+    ticketKind: TicketKind.Redeemable,
+    ticketType: TicketType.General,
+    price: 0,
+    title: "",
+    desc: "",
+    instructions: "",
+    eventDates: [],
+    private: false,
+  },
+  redeemTicket: {
+    customerId: "",
+    orderId: "",
+    scanned: false,
+    ticketId: "",
+    ticketKind: TicketKind.Redeemable,
+    ticketType: TicketType.General,
+    price: 0,
+    title: "",
+    desc: "",
+    instructions: "",
+    eventDates: [],
+    private: false,
   },
 };

@@ -27,6 +27,13 @@ export enum SellingType {
   Seperate = "Seperate",
 }
 
+export const ALL_SELLING_TYPES = [
+  SellingType.Free,
+  SellingType.Both,
+  SellingType.Inapp,
+  SellingType.Seperate,
+];
+
 export interface IEvent {
   draftId: string;
   organizerId: string;
@@ -49,7 +56,7 @@ export interface IEvent {
 
   dates: IEventDate[];
 
-  purchaseLocations: IJoinable[];
+  purchaseLocations: IJoinable;
 
   eventKind: EventKind;
   sellingType: SellingType;
